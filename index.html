@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calm Fold – Mental health, explained gently</title>
+  <meta name="description" content="Simple, kind guides on stress, emotions and self-consciousness.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+ 
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (!theme) {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+
+  <header class="header">
+    <a class="brand" href="#top" aria-label="Calm Fold home">
+      <img class="logo" src="logo.png" alt="">
+      <span>Calm Fold</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="#stress">Stress</a>
+      <a href="#emotions">Emotions</a>
+      <a href="#self-consciousness">Self-consciousness</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="auth">
+        <a class="btn-ghost" href="login.html">Log in</a>
+        <a class="btn-solid" href="signup.html">Sign up</a>
+      </div>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
+        <span class="icon-moon">🌙</span>
+        <span class="icon-sun">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1>A quiet place to understand your mind.</h1>
+        <p>Short, kind guides on stress, emotions and the way we see ourselves. No pressure, no jargon, just small steps you can try today.</p>
+        <a class="button" href="#topics">Start exploring</a>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="glow"></div>
+        <img class="logo-big" src="logo.png" alt="">
+      </div>
+    </section>
+
+    <section class="topics" id="topics">
+      <h2>Pick a place to begin</h2>
+
+      <div class="cards">
+        <article class="card" id="stress">
+          <h3>Stress</h3>
+          <p>Why your body tenses up, how to tell normal pressure from burnout, and ways to slow down when everything feels urgent.</p>
+          <ul>
+            <li>Spot your early warning signs</li>
+            <li>A 2-minute breathing reset</li>
+            <li>Setting limits without guilt</li>
+          </ul>
+          <a class="card-link" href="#">Read about stress</a>
+        </article>
+
+        <article class="card" id="emotions">
+          <h3>Emotions</h3>
+          <p>Feelings are signals, not problems. Learn to name what you feel, sit with it, and respond instead of reacting.</p>
+          <ul>
+            <li>Build an emotional vocabulary</li>
+            <li>What to do with anger and sadness</li>
+            <li>Journaling prompts for hard days</li>
+          </ul>
+          <a class="card-link" href="#">Read about emotions</a>
+        </article>
+
+        <article class="card" id="self-consciousness">
+          <h3>Self-consciousness</h3>
+          <p>That feeling of being watched or judged is common. Understand where it comes from and how to be kinder to yourself.</p>
+          <ul>
+            <li>Quiet the inner critic</li>
+            <li>Feel at ease in social moments</li>
+            <li>Practice self-compassion</li>
+          </ul>
+          <a class="card-link" href="#">Read about self-consciousness</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="pause">
+      <h2>Take one slow breath</h2>
+      <p>Breathe in for four, hold for four, out for six. That is the whole exercise.</p>
+      <div class="breath" aria-hidden="true"></div>
+    </section>
+
+    <section class="help">
+      <h2>Need to talk to someone?</h2>
+      <p>This site shares general information and is not a replacement for professional care. If you are struggling, reach out to a doctor, a therapist, or a local crisis line.</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="">
+      <span>Calm Fold</span>
+    </div>
+    <p>&copy; 2026 Calm Fold. Be gentle with yourself.</p>
+  </footer>
+
+  <script>
+    document.getElementById("themeToggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
