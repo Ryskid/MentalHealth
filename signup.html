@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up – Calm Fold</title>
+  <meta name="description" content="Simple, kind guides on stress, emotions and self-consciousness.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* Set the theme before the page paints, to avoid a flash */
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (!theme) {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+
+  <header class="header">
+    <a class="brand" href="index.html" aria-label="Calm Fold home">
+      <img class="logo" src="logo.png" alt="">
+      <span>Calm Fold</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#stress">Stress</a>
+      <a href="index.html#emotions">Emotions</a>
+      <a href="index.html#self-consciousness">Self-consciousness</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="auth">
+        <a class="btn-ghost" href="login.html">Log in</a>
+        <a class="btn-solid" href="signup.html">Sign up</a>
+      </div>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
+        <span class="icon-moon">🌙</span>
+        <span class="icon-sun">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card">
+      <h1>Create your account</h1>
+      <p class="hint">It takes less than a minute.</p>
+
+      <form action="#" method="post">
+        <label for="name">Name</label>
+        <input id="name" type="text" name="name" autocomplete="name" required>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" minlength="8" autocomplete="new-password" required>
+
+        <button class="btn-solid wide" type="submit">Sign up</button>
+      </form>
+
+      <p class="switch">Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="">
+      <span>Calm Fold</span>
+    </div>
+    <p>&copy; 2026 Calm Fold. Be gentle with yourself.</p>
+  </footer>
+
+  <script>
+    document.getElementById("themeToggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
