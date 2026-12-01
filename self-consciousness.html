@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-consciousness – Calm Fold</title>
+  <meta name="description" content="Understand where self-consciousness comes from, quiet your inner critic, and practice self-compassion.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (!theme) {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+
+  <header class="header">
+    <a class="brand" href="index.html" aria-label="Calm Fold home">
+      <img class="logo" src="logo.png" alt="">
+      <span>Calm Fold</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#stress">Stress</a>
+      <a href="emotions.html">Emotions</a>
+      <a href="self-consciousness.html" aria-current="page" class="active">Self-consciousness</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="auth">
+        <a class="btn-ghost" href="login.html">Log in</a>
+        <a class="btn-solid" href="signup.html">Sign up</a>
+      </div>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
+        <span class="icon-moon">🌙</span>
+        <span class="icon-sun">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-hero">
+      <a class="back-link" href="index.html">← Back to home</a>
+      <span class="badge">Topic Guide</span>
+      <h1>Self-consciousness</h1>
+      <p class="lead">That sudden feeling of being watched, evaluated, or out of place is deeply human. Understand why your brain turns the spotlight inward and how to soften it.</p>
+    </section>
+
+    <section class="guide-section">
+      <h2>1. Quiet the inner critic</h2>
+      <p class="section-intro">Your inner critic usually tries to protect you from rejection by pointing out flaws first. You don't have to argue with it—just notice its habits.</p>
+
+      <div class="cards">
+        <article class="card">
+          <h3>The Spotlight Effect</h3>
+          <p>We naturally overestimate how much people notice our appearance or small slip-ups.</p>
+          <ul>
+            <li>Most people are busy thinking about themselves</li>
+            <li>Minor awkward moments fade in seconds</li>
+            <li>Perfection is not required to belong</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Mind Reading</h3>
+          <p>When someone looks quiet or tired, self-consciousness assumes we caused it.</p>
+          <ul>
+            <li>Separate facts from assumptions</li>
+            <li>Offer three neutral reasons for their mood</li>
+            <li>Wait for real words before reacting</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Post-Event Replay</h3>
+          <p>Replaying conversations late at night rarely leads to useful insight—only self-blame.</p>
+          <ul>
+            <li>Set a 2-minute timer, then close the tab</li>
+            <li>Ask: "Will this matter next month?"</li>
+            <li>Shift focus to a physical activity</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>2. Feel at ease in social moments</h2>
+      <div class="steps-grid">
+        <div class="step-box">
+          <span class="step-num">01</span>
+          <h3>Turn attention outward</h3>
+          <p>When you feel self-conscious, your focus is locked on yourself. Anchor to the room: notice three colors, listen closely to what someone is saying, or ask one curious question.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">02</span>
+          <h3>Drop your shoulders</h3>
+          <p>Feeling judged triggers a mild freeze response. Unclench your jaw, let your shoulders drop away from your ears, and feel both feet on the floor.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">03</span>
+          <h3>Practice self-compassion</h3>
+          <p>Replace harsh self-talk with plain kindness: <em>"Everyone feels awkward sometimes. I am allowed to take up space just as I am."</em></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pause">
+      <h2>A 10-second reset before walking in</h2>
+      <p>Unclench your jaw, soften your gaze, and remind yourself: you are there to connect, not to perform.</p>
+      <div class="breath" aria-hidden="true"></div>
+    </section>
+
+    <section class="help">
+      <h2>Need to talk to someone?</h2>
+      <p>This site shares general information and is not a replacement for professional care. If social anxiety or self-doubt feels overwhelming, reach out to a therapist or counselor.</p>
+      <div style="margin-top: 24px;">
+        <a class="btn-ghost" href="index.html">Back to all topics</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="">
+      <span>Calm Fold</span>
+    </div>
+    <p>© 2026 Calm Fold. Be gentle with yourself.</p>
+  </footer>
+
+  <script>
+    document.getElementById("themeToggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
