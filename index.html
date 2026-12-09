@@ -10,7 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>
- 
     (function () {
       var theme = null;
       try { theme = localStorage.getItem("theme"); } catch (e) {}
@@ -18,6 +17,11 @@
         theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
       document.documentElement.setAttribute("data-theme", theme);
+
+      var lang = "en";
+      try { lang = localStorage.getItem("lang") || "en"; } catch (e) {}
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.lang = lang;
     })();
   </script>
 </head>
@@ -25,25 +29,30 @@
 
   <header class="header">
     <a class="brand" href="#top" aria-label="Calm Fold home">
-      <img class="logo" src="logo.png" alt="">
+      <img class="logo" src="baran.png" alt="">
       <span>Calm Fold</span>
     </a>
 
     <nav class="nav" aria-label="Main">
-      <a href="#stress">Stress</a>
-      <a href="emotions.html"">Emotions</a>
-      <a href="self-consciousness.html">Self-consciousness</a>
+      <a href="#stress" data-i18n="nav_stress">Stress</a>
+      <a href="emotions.html" data-i18n="nav_emotions">Emotions</a>
+      <a href="self-consciousness.html" data-i18n="nav_self">Self-consciousness</a>
     </nav>
 
     <div class="header-actions">
       <div class="auth">
-        <a class="btn-ghost" href="login.html">Log in</a>
-        <a class="btn-solid" href="signup.html">Sign up</a>
+        <a class="btn-ghost" href="login.html" data-i18n="btn_login">Log in</a>
+        <a class="btn-solid" href="signup.html" data-i18n="btn_signup">Sign up</a>
       </div>
 
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
         <span class="icon-moon">🌙</span>
         <span class="icon-sun">☀️</span>
+      </button>
+
+      <button class="theme-toggle" id="langToggle" type="button" aria-label="Switch language">
+        <span class="icon-engl">engl</span>
+        <span class="icon-ukr">укр</span>
       </button>
     </div>
   </header>
@@ -52,9 +61,9 @@
 
     <section class="hero">
       <div class="hero-text">
-        <h1>A quiet place to understand your mind.</h1>
-        <p>Short, kind guides on stress, emotions and the way we see ourselves. No pressure, no jargon, just small steps you can try today.</p>
-        <a class="button" href="#topics">Start exploring</a>
+        <h1 data-i18n="hero_title">A quiet place to understand your mind.</h1>
+        <p data-i18n="hero_desc">Short, kind guides on stress, emotions and the way we see ourselves. No pressure, no jargon, just small steps you can try today.</p>
+        <a class="button" href="#topics" data-i18n="hero_btn">Start exploring</a>
       </div>
 
       <div class="hero-art" aria-hidden="true">
@@ -64,63 +73,63 @@
     </section>
 
     <section class="topics" id="topics">
-      <h2>Pick a place to begin</h2>
+      <h2 data-i18n="topics_title">Pick a place to begin</h2>
 
       <div class="cards">
         <article class="card" id="stress">
-          <h3>Stress</h3>
-          <p>Why your body tenses up, how to tell normal pressure from burnout, and ways to slow down when everything feels urgent.</p>
+          <h3 data-i18n="stress_title">Stress</h3>
+          <p data-i18n="stress_desc">Why your body tenses up, how to tell normal pressure from burnout, and ways to slow down when everything feels urgent.</p>
           <ul>
-            <li>Spot your early warning signs</li>
-            <li>A 2-minute breathing reset</li>
-            <li>Setting limits without guilt</li>
+            <li data-i18n="stress_li1">Spot your early warning signs</li>
+            <li data-i18n="stress_li2">A 2-minute breathing reset</li>
+            <li data-i18n="stress_li3">Setting limits without guilt</li>
           </ul>
-          <a class="card-link" href="#">Read about stress</a>
+          <a class="card-link" href="stress.html" data-i18n="stress_link">Read about stress</a>
         </article>
 
         <article class="card" id="emotions">
-          <h3>Emotions</h3>
-          <p>Feelings are signals, not problems. Learn to name what you feel, sit with it, and respond instead of reacting.</p>
+          <h3 data-i18n="emotions_title">Emotions</h3>
+          <p data-i18n="emotions_desc">Feelings are signals, not problems. Learn to name what you feel, sit with it, and respond instead of reacting.</p>
           <ul>
-            <li>Build an emotional vocabulary</li>
-            <li>What to do with anger and sadness</li>
-            <li>Journaling prompts for hard days</li>
+            <li data-i18n="emotions_li1">Build an emotional vocabulary</li>
+            <li data-i18n="emotions_li2">What to do with anger and sadness</li>
+            <li data-i18n="emotions_li3">Journaling prompts for hard days</li>
           </ul>
-          <a class="card-link" href="emotions.html">Read about emotions</a>
+          <a class="card-link" href="emotions.html" data-i18n="emotions_link">Read about emotions</a>
         </article>
 
         <article class="card" id="self-consciousness">
-          <h3>Self-consciousness</h3>
-          <p>That feeling of being watched or judged is common. Understand where it comes from and how to be kinder to yourself.</p>
+          <h3 data-i18n="self_title">Self-consciousness</h3>
+          <p data-i18n="self_desc">That feeling of being watched or judged is common. Understand where it comes from and how to be kinder to yourself.</p>
           <ul>
-            <li>Quiet the inner critic</li>
-            <li>Feel at ease in social moments</li>
-            <li>Practice self-compassion</li>
+            <li data-i18n="self_li1">Quiet the inner critic</li>
+            <li data-i18n="self_li2">Feel at ease in social moments</li>
+            <li data-i18n="self_li3">Practice self-compassion</li>
           </ul>
-          <a class="card-link" href="self-consciousness.html">Read about self-consciousness</a>
+          <a class="card-link" href="self-consciousness.html" data-i18n="self_link">Read about self-consciousness</a>
         </article>
       </div>
     </section>
 
     <section class="pause">
-      <h2>Take one slow breath</h2>
-      <p>Breathe in for four, hold for four, out for six. That is the whole exercise.</p>
+      <h2 data-i18n="pause_title">Take one slow breath</h2>
+      <p data-i18n="pause_desc">Breathe in for four, hold for four, out for six. That is the whole exercise.</p>
       <div class="breath" aria-hidden="true"></div>
     </section>
 
     <section class="help">
-      <h2>Need to talk to someone?</h2>
-      <p>This site shares general information and is not a replacement for professional care. If you are struggling, reach out to a doctor, a therapist, or a local crisis line.</p>
+      <h2 data-i18n="help_title">Need to talk to someone?</h2>
+      <p data-i18n="help_desc">This site shares general information and is not a replacement for professional care. If you are struggling, reach out to a doctor, a therapist, or a local crisis line.</p>
     </section>
 
   </main>
 
   <footer class="footer">
     <div class="brand">
-      <img class="logo" src="logo.png" alt="">
+      <img class="logo" src="baran.png" alt="">
       <span>Calm Fold</span>
     </div>
-    <p>&copy; 2026 Calm Fold. Be gentle with yourself.</p>
+    <p data-i18n="footer_copy">© 2026 Calm Fold. Be gentle with yourself.</p>
   </footer>
 
   <script>
@@ -129,6 +138,106 @@
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+
+    var translations = {
+      en: {
+        page_title: "Calm Fold – Mental health, explained gently",
+        nav_stress: "Stress",
+        nav_emotions: "Emotions",
+        nav_self: "Self-consciousness",
+        btn_login: "Log in",
+        btn_signup: "Sign up",
+        hero_title: "A quiet place to understand your mind.",
+        hero_desc: "Short, kind guides on stress, emotions and the way we see ourselves. No pressure, no jargon, just small steps you can try today.",
+        hero_btn: "Start exploring",
+        topics_title: "Pick a place to begin",
+        stress_title: "Stress",
+        stress_desc: "Why your body tenses up, how to tell normal pressure from burnout, and ways to slow down when everything feels urgent.",
+        stress_li1: "Spot your early warning signs",
+        stress_li2: "A 2-minute breathing reset",
+        stress_li3: "Setting limits without guilt",
+        stress_link: "Read about stress",
+        emotions_title: "Emotions",
+        emotions_desc: "Feelings are signals, not problems. Learn to name what you feel, sit with it, and respond instead of reacting.",
+        emotions_li1: "Build an emotional vocabulary",
+        emotions_li2: "What to do with anger and sadness",
+        emotions_li3: "Journaling prompts for hard days",
+        emotions_link: "Read about emotions",
+        self_title: "Self-consciousness",
+        self_desc: "That feeling of being watched or judged is common. Understand where it comes from and how to be kinder to yourself.",
+        self_li1: "Quiet the inner critic",
+        self_li2: "Feel at ease in social moments",
+        self_li3: "Practice self-compassion",
+        self_link: "Read about self-consciousness",
+        pause_title: "Take one slow breath",
+        pause_desc: "Breathe in for four, hold for four, out for six. That is the whole exercise.",
+        help_title: "Need to talk to someone?",
+        help_desc: "This site shares general information and is not a replacement for professional care. If you are struggling, reach out to a doctor, a therapist, or a local crisis line.",
+        footer_copy: "© 2026 Calm Fold. Be gentle with yourself."
+      },
+      uk: {
+        page_title: "Calm Fold – Про ментальне здоров'я ніжно та просто",
+        nav_stress: "Стрес",
+        nav_emotions: "Емоції",
+        nav_self: "Сором'язливість",
+        btn_login: "Увійти",
+        btn_signup: "Реєстрація",
+        hero_title: "Тихе місце, щоб краще зрозуміти себе.",
+        hero_desc: "Короткі, дбайливі поради про стрес, емоції та сприйняття себе. Без тиску й складних термінів — лише маленькі кроки, які можна спробувати вже сьогодні.",
+        hero_btn: "Почати знайомство",
+        topics_title: "Оберіть, із чого почати",
+        stress_title: "Стрес",
+        stress_desc: "Чому тіло напружується, як відрізнити звичайне навантаження від вигорання та як сповільнитися, коли все здається терміновим.",
+        stress_li1: "Помічайте ранні сигнали втоми",
+        stress_li2: "2-хвилинне дихальне перезавантаження",
+        stress_li3: "Особисті кордони без почуття провини",
+        stress_link: "Читати про стрес",
+        emotions_title: "Емоції",
+        emotions_desc: "Почуття — це сигнали, а не проблеми. Навчіться називати те, що відчуваєте, проживати це й реагувати усвідомлено.",
+        emotions_li1: "Розширюйте словник емоцій",
+        emotions_li2: "Що робити зі злістю та сумом",
+        emotions_li3: "Ідеї для щоденника у складні дні",
+        emotions_link: "Читати про емоції",
+        self_title: "Сором'язливість",
+        self_desc: "Відчуття, ніби за вами спостерігають або оцінюють, знайоме багатьом. Дізнайтеся, звідки воно береться і як ставитися до себе добріше.",
+        self_li1: "Заспокойте внутрішнього критика",
+        self_li2: "Почувайтеся вільніше серед людей",
+        self_li3: "Практикуйте співчуття до себе",
+        self_link: "Читати про сором'язливість",
+        pause_title: "Зробіть один повільний вдих",
+        pause_desc: "Вдих на чотири рахунки, затримка на чотири, видих на шість. Ось і вся вправа.",
+        help_title: "Потрібно з кимось поговорити?",
+        help_desc: "Цей сайт містить загальну інформацію і не замінює професійну допомогу. Якщо вам важко, зверніться до лікаря, психотерапевта або на лінію психологічної підтримки.",
+        footer_copy: "© 2026 Calm Fold. Будьте дбайливими до себе."
+      }
+    };
+
+    function applyLanguage(lang) {
+      var dict = translations[lang] || translations.en;
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+      document.title = dict.page_title;
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.lang = lang;
+
+      var langBtn = document.getElementById("langToggle");
+      if (langBtn) {
+        langBtn.setAttribute("aria-label", lang === "en" ? "Перемкнути на українську" : "Switch to English");
+      }
+    }
+
+    applyLanguage(document.documentElement.getAttribute("data-lang") || "en");
+
+    document.getElementById("langToggle").addEventListener("click", function () {
+      var current = document.documentElement.getAttribute("data-lang") || "en";
+      var next = current === "en" ? "uk" : "en";
+      applyLanguage(next);
+      try { localStorage.setItem("lang", next); } catch (e) {}
     });
   </script>
 </body>
