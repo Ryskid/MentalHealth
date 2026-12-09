@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Self-consciousness – Calm Fold</title>
-  <meta name="description" content="Understand where self-consciousness comes from, quiet your inner critic, and practice self-compassion.">
+  <meta name="description" content="Simple, kind guides on stress, emotions and self-consciousness.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="styles.css">
   <script>
     (function () {
       var theme = null;
@@ -17,6 +17,11 @@
         theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
       document.documentElement.setAttribute("data-theme", theme);
+
+      var lang = "en";
+      try { lang = localStorage.getItem("lang") || "en"; } catch (e) {}
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.lang = lang;
     })();
   </script>
 </head>
@@ -24,116 +29,209 @@
 
   <header class="header">
     <a class="brand" href="index.html" aria-label="Calm Fold home">
-      <img class="logo" src="logo.png" alt="">
+      <img class="logo" src="baran.png" alt="">
       <span>Calm Fold</span>
     </a>
 
     <nav class="nav" aria-label="Main">
-      <a href="index.html#stress">Stress</a>
-      <a href="emotions.html">Emotions</a>
-      <a href="self-consciousness.html" aria-current="page" class="active">Self-consciousness</a>
+      <a href="stress.html" data-i18n="nav_stress">Stress</a>
+      <a href="emotions.html" data-i18n="nav_emotions">Emotions</a>
+      <a href="self-consciousness.html" class="active" aria-current="page" data-i18n="nav_self">Self-consciousness</a>
     </nav>
 
     <div class="header-actions">
       <div class="auth">
-        <a class="btn-ghost" href="login.html">Log in</a>
-        <a class="btn-solid" href="signup.html">Sign up</a>
+        <a class="btn-ghost" href="login.html" data-i18n="btn_login">Log in</a>
+        <a class="btn-solid" href="signup.html" data-i18n="btn_signup">Sign up</a>
       </div>
 
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
         <span class="icon-moon">🌙</span>
         <span class="icon-sun">☀️</span>
       </button>
+
+      <button class="theme-toggle" id="langToggle" type="button" aria-label="Switch language">
+        <span class="icon-engl">engl</span>
+        <span class="icon-ukr">укр</span>
+      </button>
     </div>
   </header>
 
-  <main id="top">
-    <section class="page-hero">
-      <a class="back-link" href="index.html">← Back to home</a>
-      <span class="badge">Topic Guide</span>
-      <h1>Self-consciousness</h1>
-      <p class="lead">That sudden feeling of being watched, evaluated, or out of place is deeply human. Understand why your brain turns the spotlight inward and how to soften it.</p>
-    </section>
+  <main>
+    <!-- Замени self-consciousness-banner.gif на имя твоего файла гифки -->
+    <div class="article-banner" aria-hidden="true">
+      <img src="beba.gif" alt="">
+    </div>
 
-    <section class="guide-section">
-      <h2>1. Quiet the inner critic</h2>
-      <p class="section-intro">Your inner critic usually tries to protect you from rejection by pointing out flaws first. You don't have to argue with it—just notice its habits.</p>
+    <article class="article">
 
-      <div class="cards">
-        <article class="card">
-          <h3>The Spotlight Effect</h3>
-          <p>We naturally overestimate how much people notice our appearance or small slip-ups.</p>
-          <ul>
-            <li>Most people are busy thinking about themselves</li>
-            <li>Minor awkward moments fade in seconds</li>
-            <li>Perfection is not required to belong</li>
-          </ul>
-        </article>
+      <header class="article-head">
+        <p class="eyebrow" data-i18n="eyebrow">Topic 3 of 3</p>
+        <h1 data-i18n="title">Self-consciousness</h1>
+        <p class="lead" data-i18n="lead">That sudden feeling of being watched, evaluated, or out of place is deeply human. A little self-awareness helps us connect with others, but too much turns into harsh self-criticism. This guide explains why your brain turns the spotlight inward and how to soften it.</p>
+      </header>
 
-        <article class="card">
-          <h3>Mind Reading</h3>
-          <p>When someone looks quiet or tired, self-consciousness assumes we caused it.</p>
-          <ul>
-            <li>Separate facts from assumptions</li>
-            <li>Offer three neutral reasons for their mood</li>
-            <li>Wait for real words before reacting</li>
-          </ul>
-        </article>
+      <nav class="toc" aria-label="On this page">
+        <h2 data-i18n="toc_title">On this page</h2>
+        <ol>
+          <li><a href="#what" data-i18n="toc_1">What self-consciousness really is</a></li>
+          <li><a href="#signs" data-i18n="toc_2">Common mental traps</a></li>
+          <li><a href="#causes" data-i18n="toc_3">Why it gets triggered</a></li>
+          <li><a href="#types" data-i18n="toc_4">Healthy self-awareness vs. self-consciousness</a></li>
+          <li><a href="#tools" data-i18n="toc_5">What helps: practical tools</a></li>
+          <li><a href="#habits" data-i18n="toc_6">Daily habits that build ease</a></li>
+          <li><a href="#help" data-i18n="toc_7">When to ask for help</a></li>
+        </ol>
+      </nav>
 
-        <article class="card">
-          <h3>Post-Event Replay</h3>
-          <p>Replaying conversations late at night rarely leads to useful insight—only self-blame.</p>
-          <ul>
-            <li>Set a 2-minute timer, then close the tab</li>
-            <li>Ask: "Will this matter next month?"</li>
-            <li>Shift focus to a physical activity</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="guide-section">
-      <h2>2. Feel at ease in social moments</h2>
-      <div class="steps-grid">
-        <div class="step-box">
-          <span class="step-num">01</span>
-          <h3>Turn attention outward</h3>
-          <p>When you feel self-conscious, your focus is locked on yourself. Anchor to the room: notice three colors, listen closely to what someone is saying, or ask one curious question.</p>
+      <section id="what">
+        <h2 data-i18n="what_title">What self-consciousness really is</h2>
+        <p data-i18n="what_p1">Self-consciousness happens when your attention locks onto yourself from the outside—monitoring how you look, sound, walk, or come across to others. Evolution wired us to care about belonging to a group, so your brain scans for signs of judgment to keep you safe from rejection.</p>
+        <p data-i18n="what_p2">The catch is that your brain treats a casual room or a quiet pause like a high-stakes performance. When all your energy goes into watching yourself, it becomes exhausting just to be around people.</p>
+        <div class="callout" data-i18n-html="what_callout">
+          <strong>Good to know:</strong> feeling awkward or hyper-aware of yourself does not mean you are broken or unlikable. Most people around you are far too busy worrying about themselves to judge you.
         </div>
-        <div class="step-box">
-          <span class="step-num">02</span>
-          <h3>Drop your shoulders</h3>
-          <p>Feeling judged triggers a mild freeze response. Unclench your jaw, let your shoulders drop away from your ears, and feel both feet on the floor.</p>
-        </div>
-        <div class="step-box">
-          <span class="step-num">03</span>
-          <h3>Practice self-compassion</h3>
-          <p>Replace harsh self-talk with plain kindness: <em>"Everyone feels awkward sometimes. I am allowed to take up space just as I am."</em></p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="pause">
-      <h2>A 10-second reset before walking in</h2>
-      <p>Unclench your jaw, soften your gaze, and remind yourself: you are there to connect, not to perform.</p>
-      <div class="breath" aria-hidden="true"></div>
-    </section>
+      <section id="signs">
+        <h2 data-i18n="signs_title">Common mental traps</h2>
+        <p data-i18n="signs_intro">Self-consciousness relies on predictable thinking habits. Spotting them makes them lose their grip.</p>
+        <div class="grid-3">
+          <div class="mini">
+            <h3 data-i18n="signs_spot_h">The Spotlight Effect</h3>
+            <ul>
+              <li data-i18n="signs_spot_1">Assuming everyone notices minor slip-ups</li>
+              <li data-i18n="signs_spot_2">Overthinking clothes, hair, or posture</li>
+              <li data-i18n="signs_spot_3">Forgetting people focus on themselves</li>
+              <li data-i18n="signs_spot_4">Feeling visible even in a crowd</li>
+            </ul>
+          </div>
+          <div class="mini">
+            <h3 data-i18n="signs_mind_h">Mind Reading</h3>
+            <ul>
+              <li data-i18n="signs_mind_1">Assuming a quiet face means disapproval</li>
+              <li data-i18n="signs_mind_2">Taking a short reply personally</li>
+              <li data-i18n="signs_mind_3">Guessing worst-case opinions</li>
+              <li data-i18n="signs_mind_4">Reacting to assumptions instead of facts</li>
+            </ul>
+          </div>
+          <div class="mini">
+            <h3 data-i18n="signs_rep_h">Post-Event Replay</h3>
+            <ul>
+              <li data-i18n="signs_rep_1">Replaying conversations late at night</li>
+              <li data-i18n="signs_rep_2">Cringing over harmless remarks</li>
+              <li data-i18n="signs_rep_3">Editing what you “should” have said</li>
+              <li data-i18n="signs_rep_4">Draining energy on moments already gone</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
-    <section class="help">
-      <h2>Need to talk to someone?</h2>
-      <p>This site shares general information and is not a replacement for professional care. If social anxiety or self-doubt feels overwhelming, reach out to a therapist or counselor.</p>
-      <div style="margin-top: 24px;">
-        <a class="btn-ghost" href="index.html">Back to all topics</a>
+      <section id="causes">
+        <h2 data-i18n="causes_title">Why it gets triggered</h2>
+        <p data-i18n-html="causes_intro">Self-consciousness usually flares up in specific situations where <em>uncertainty or comparison</em> is high.</p>
+        <ul class="plain">
+          <li data-i18n-html="causes_1"><strong>New environments:</strong> walking into a room, class, or job where you do not know the unspoken rules yet.</li>
+          <li data-i18n-html="causes_2"><strong>Harsh inner critic:</strong> an internal voice trying to protect you from embarrassment by pointing out flaws first.</li>
+          <li data-i18n-html="causes_3"><strong>Social media comparison:</strong> measuring your real, messy everyday self against curated highlight reels.</li>
+          <li data-i18n-html="causes_4"><strong>Past criticism or teasing:</strong> old memories that taught you to stay on guard around others.</li>
+          <li data-i18n-html="causes_5"><strong>Perfectionism:</strong> believing you must be witty, composed, or impressive to earn acceptance.</li>
+          <li data-i18n-html="causes_6"><strong>Physical fatigue:</strong> being tired or overstimulated makes your social filter much more sensitive.</li>
+        </ul>
+      </section>
+
+      <section id="types">
+        <h2 data-i18n="types_title">Healthy self-awareness vs. self-consciousness</h2>
+        <p data-i18n="types_intro">Noticing yourself is not the problem—it is the tone of your attention that makes the difference.</p>
+        <div class="compare">
+          <div class="mini">
+            <h3 data-i18n="types_aware_h">Healthy self-awareness</h3>
+            <p data-i18n="types_aware_p">Grounded, curious, and kind. You know your values, notice when you need a break, and stay present with the people in front of you.</p>
+          </div>
+          <div class="mini">
+            <h3 data-i18n="types_cons_h">Harsh self-consciousness</h3>
+            <p data-i18n="types_cons_p">Anxious, critical, and inward-focused. You watch yourself like a strict judge, second-guessing every word and forgetting to actually enjoy the moment.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools">
+        <h2 data-i18n="tools_title">What helps: practical tools</h2>
+        <p data-i18n="tools_intro">You do not need to become the loudest person in the room. Pick one small shift next time you feel on display.</p>
+
+        <div class="tool">
+          <h3 data-i18n="tool1_h">1. Turn the spotlight outward (1 minute)</h3>
+          <ol>
+            <li data-i18n="tool1_li1">Notice that your attention is trapped inside your own head.</li>
+            <li data-i18n="tool1_li2">Spot three specific colors or textures in the room around you.</li>
+            <li data-i18n="tool1_li3">Focus completely on what the other person is saying rather than what you will say next.</li>
+            <li data-i18n="tool1_li4">Ask one simple, curious question to keep the focus outward.</li>
+          </ol>
+          <p data-i18n="tool1_p">Curiosity about the outside world naturally turns down self-monitoring.</p>
+        </div>
+
+        <div class="tool">
+          <h3 data-i18n="tool2_h">2. Drop your shoulders and unclench</h3>
+          <p data-i18n-html="tool2_p">Feeling watched triggers a subtle freeze response. Let your shoulders drop away from your ears, unclench your jaw, and feel both feet resting solidly on the floor.</p>
+        </div>
+
+        <div class="tool">
+          <h3 data-i18n="tool3_h">3. Offer three neutral reasons</h3>
+          <p data-i18n="tool3_p">When someone seems distant or quiet, list three explanations that have nothing to do with you: they might be tired, distracted by work, or simply lost in thought.</p>
+        </div>
+
+        <div class="tool">
+          <h3 data-i18n="tool4_h">4. Set a 2-minute replay limit</h3>
+          <p data-i18n="tool4_p">If your brain starts replaying an awkward moment at night, give it two minutes, ask “Will this matter next month?”, and deliberately shift to a book, music, or stretching.</p>
+        </div>
+
+        <div class="tool">
+          <h3 data-i18n="tool5_h">5. Practice plain self-compassion</h3>
+          <p data-i18n="tool5_p">Replace harsh self-talk with a simple reminder: “Everyone feels awkward sometimes. I am here to connect, not to perform, and I am allowed to take up space as I am.”</p>
+        </div>
+      </section>
+
+      <section id="habits">
+        <h2 data-i18n="habits_title">Daily habits that build ease</h2>
+        <ul class="plain">
+          <li data-i18n-html="habits_1"><strong>Small daily interactions:</strong> brief, low-stakes chats—like thanking a barista or greeting a neighbor—build social comfort naturally.</li>
+          <li data-i18n-html="habits_2"><strong>Curate your feeds:</strong> unfollow accounts that trigger constant comparison or make you feel inadequate.</li>
+          <li data-i18n-html="habits_3"><strong>Dress for comfort:</strong> wearing clothes you feel physically at ease in frees up mental energy.</li>
+          <li data-i18n-html="habits_4"><strong>Celebrate awkwardness:</strong> laugh gently at minor stumbles instead of treating them as emergencies.</li>
+          <li data-i18n-html="habits_5"><strong>Solo recharge time:</strong> give yourself quiet breaks after social events without judging your need for rest.</li>
+          <li data-i18n-html="habits_6"><strong>Focus on values over image:</strong> ask “Was I kind and honest?” instead of “Did I look impressive?”</li>
+        </ul>
+      </section>
+
+      <section id="help">
+        <h2 data-i18n="help_title">When to ask for help</h2>
+        <p data-i18n="help_intro">Consider talking to a doctor, therapist or counselor if:</p>
+        <ul class="plain">
+          <li data-i18n="help_1">fear of judgment makes you avoid school, work, or everyday errands,</li>
+          <li data-i18n="help_2">social situations trigger intense panic, trembling, or nausea,</li>
+          <li data-i18n="help_3">harsh self-criticism leaves you feeling isolated or deeply unhappy,</li>
+          <li data-i18n="help_4">you rely on alcohol or other substances just to get through conversations.</li>
+        </ul>
+        <div class="callout alert" data-i18n="help_alert">
+          If you ever think about harming yourself, or feel unsafe, contact your local emergency number or a crisis line right away, or reach out to someone you trust.
+        </div>
+        <p class="small" data-i18n="help_note">This page offers general information and is not a substitute for professional medical advice.</p>
+      </section>
+
+      <div class="next">
+        <a class="btn-ghost" href="emotions.html" data-i18n="btn_prev">← Previous: Emotions</a>
+        <a class="btn-solid" href="index.html#topics" data-i18n="btn_all">All topics →</a>
       </div>
-    </section>
+
+    </article>
   </main>
 
   <footer class="footer">
     <div class="brand">
-      <img class="logo" src="logo.png" alt="">
+      <img class="logo" src="baran.png" alt="">
       <span>Calm Fold</span>
     </div>
-    <p>© 2026 Calm Fold. Be gentle with yourself.</p>
+    <p data-i18n="footer_copy">© 2026 Calm Fold. Be gentle with yourself.</p>
   </footer>
 
   <script>
@@ -142,6 +240,218 @@
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+
+    var translations = {
+      en: {
+        page_title: "Self-consciousness – Calm Fold",
+        nav_stress: "Stress",
+        nav_emotions: "Emotions",
+        nav_self: "Self-consciousness",
+        btn_login: "Log in",
+        btn_signup: "Sign up",
+        eyebrow: "Topic 3 of 3",
+        title: "Self-consciousness",
+        lead: "That sudden feeling of being watched, evaluated, or out of place is deeply human. A little self-awareness helps us connect with others, but too much turns into harsh self-criticism. This guide explains why your brain turns the spotlight inward and how to soften it.",
+        toc_title: "On this page",
+        toc_1: "What self-consciousness really is",
+        toc_2: "Common mental traps",
+        toc_3: "Why it gets triggered",
+        toc_4: "Healthy self-awareness vs. self-consciousness",
+        toc_5: "What helps: practical tools",
+        toc_6: "Daily habits that build ease",
+        toc_7: "When to ask for help",
+        what_title: "What self-consciousness really is",
+        what_p1: "Self-consciousness happens when your attention locks onto yourself from the outside—monitoring how you look, sound, walk, or come across to others. Evolution wired us to care about belonging to a group, so your brain scans for signs of judgment to keep you safe from rejection.",
+        what_p2: "The catch is that your brain treats a casual room or a quiet pause like a high-stakes performance. When all your energy goes into watching yourself, it becomes exhausting just to be around people.",
+        what_callout: "<strong>Good to know:</strong> feeling awkward or hyper-aware of yourself does not mean you are broken or unlikable. Most people around you are far too busy worrying about themselves to judge you.",
+        signs_title: "Common mental traps",
+        signs_intro: "Self-consciousness relies on predictable thinking habits. Spotting them makes them lose their grip.",
+        signs_spot_h: "The Spotlight Effect",
+        signs_spot_1: "Assuming everyone notices minor slip-ups",
+        signs_spot_2: "Overthinking clothes, hair, or posture",
+        signs_spot_3: "Forgetting people focus on themselves",
+        signs_spot_4: "Feeling visible even in a crowd",
+        signs_mind_h: "Mind Reading",
+        signs_mind_1: "Assuming a quiet face means disapproval",
+        signs_mind_2: "Taking a short reply personally",
+        signs_mind_3: "Guessing worst-case opinions",
+        signs_mind_4: "Reacting to assumptions instead of facts",
+        signs_rep_h: "Post-Event Replay",
+        signs_rep_1: "Replaying conversations late at night",
+        signs_rep_2: "Cringing over harmless remarks",
+        signs_rep_3: "Editing what you “should” have said",
+        signs_rep_4: "Draining energy on moments already gone",
+        causes_title: "Why it gets triggered",
+        causes_intro: "Self-consciousness usually flares up in specific situations where <em>uncertainty or comparison</em> is high.",
+        causes_1: "<strong>New environments:</strong> walking into a room, class, or job where you do not know the unspoken rules yet.",
+        causes_2: "<strong>Harsh inner critic:</strong> an internal voice trying to protect you from embarrassment by pointing out flaws first.",
+        causes_3: "<strong>Social media comparison:</strong> measuring your real, messy everyday self against curated highlight reels.",
+        causes_4: "<strong>Past criticism or teasing:</strong> old memories that taught you to stay on guard around others.",
+        causes_5: "<strong>Perfectionism:</strong> believing you must be witty, composed, or impressive to earn acceptance.",
+        causes_6: "<strong>Physical fatigue:</strong> being tired or overstimulated makes your social filter much more sensitive.",
+        types_title: "Healthy self-awareness vs. self-consciousness",
+        types_intro: "Noticing yourself is not the problem—it is the tone of your attention that makes the difference.",
+        types_aware_h: "Healthy self-awareness",
+        types_aware_p: "Grounded, curious, and kind. You know your values, notice when you need a break, and stay present with the people in front of you.",
+        types_cons_h: "Harsh self-consciousness",
+        types_cons_p: "Anxious, critical, and inward-focused. You watch yourself like a strict judge, second-guessing every word and forgetting to actually enjoy the moment.",
+        tools_title: "What helps: practical tools",
+        tools_intro: "You do not need to become the loudest person in the room. Pick one small shift next time you feel on display.",
+        tool1_h: "1. Turn the spotlight outward (1 minute)",
+        tool1_li1: "Notice that your attention is trapped inside your own head.",
+        tool1_li2: "Spot three specific colors or textures in the room around you.",
+        tool1_li3: "Focus completely on what the other person is saying rather than what you will say next.",
+        tool1_li4: "Ask one simple, curious question to keep the focus outward.",
+        tool1_p: "Curiosity about the outside world naturally turns down self-monitoring.",
+        tool2_h: "2. Drop your shoulders and unclench",
+        tool2_p: "Feeling watched triggers a subtle freeze response. Let your shoulders drop away from your ears, unclench your jaw, and feel both feet resting solidly on the floor.",
+        tool3_h: "3. Offer three neutral reasons",
+        tool3_p: "When someone seems distant or quiet, list three explanations that have nothing to do with you: they might be tired, distracted by work, or simply lost in thought.",
+        tool4_h: "4. Set a 2-minute replay limit",
+        tool4_p: "If your brain starts replaying an awkward moment at night, give it two minutes, ask “Will this matter next month?”, and deliberately shift to a book, music, or stretching.",
+        tool5_h: "5. Practice plain self-compassion",
+        tool5_p: "Replace harsh self-talk with a simple reminder: “Everyone feels awkward sometimes. I am here to connect, not to perform, and I am allowed to take up space as I am.”",
+        habits_title: "Daily habits that build ease",
+        habits_1: "<strong>Small daily interactions:</strong> brief, low-stakes chats—like thanking a barista or greeting a neighbor—build social comfort naturally.",
+        habits_2: "<strong>Curate your feeds:</strong> unfollow accounts that trigger constant comparison or make you feel inadequate.",
+        habits_3: "<strong>Dress for comfort:</strong> wearing clothes you feel physically at ease in frees up mental energy.",
+        habits_4: "<strong>Celebrate awkwardness:</strong> laugh gently at minor stumbles instead of treating them as emergencies.",
+        habits_5: "<strong>Solo recharge time:</strong> give yourself quiet breaks after social events without judging your need for rest.",
+        habits_6: "<strong>Focus on values over image:</strong> ask “Was I kind and honest?” instead of “Did I look impressive?”",
+        help_title: "When to ask for help",
+        help_intro: "Consider talking to a doctor, therapist or counselor if:",
+        help_1: "fear of judgment makes you avoid school, work, or everyday errands,",
+        help_2: "social situations trigger intense panic, trembling, or nausea,",
+        help_3: "harsh self-criticism leaves you feeling isolated or deeply unhappy,",
+        help_4: "you rely on alcohol or other substances just to get through conversations.",
+        help_alert: "If you ever think about harming yourself, or feel unsafe, contact your local emergency number or a crisis line right away, or reach out to someone you trust.",
+        help_note: "This page offers general information and is not a substitute for professional medical advice.",
+        btn_prev: "← Previous: Emotions",
+        btn_all: "All topics →",
+        footer_copy: "© 2026 Calm Fold. Be gentle with yourself."
+      },
+      uk: {
+        page_title: "Сором'язливість – Calm Fold",
+        nav_stress: "Стрес",
+        nav_emotions: "Емоції",
+        nav_self: "Сором'язливість",
+        btn_login: "Увійти",
+        btn_signup: "Реєстрація",
+        eyebrow: "Тема 3 із 3",
+        title: "Сором'язливість",
+        lead: "Раптове відчуття, ніби за вами спостерігають, оцінюють або ви не на своєму місці, глибоко притаманне людям. Трохи самоусвідомлення допомагає ладнати з іншими, але надмір перетворюється на сувору самокритику. У цьому гіді пояснюємо, чому мозок спрямовує прожектор усередину і як пом'якшити це відчуття.",
+        toc_title: "На цій сторінці",
+        toc_1: "Що таке сором'язливість насправді",
+        toc_2: "Поширені пастки мислення",
+        toc_3: "Чому це відчуття загострюється",
+        toc_4: "Здорове самоусвідомлення та сором'язливість",
+        toc_5: "Що допомагає: практичні інструменти",
+        toc_6: "Щоденні звички, що додають легкості",
+        toc_7: "Коли варто звернутися по допомогу",
+        what_title: "Що таке сором'язливість насправді",
+        what_p1: "Сором'язливість виникає, коли увага фіксується на собі ніби збоку — ви постійно відстежуєте, як виглядаєте, звучите, йдете чи яке враження справляєте. Еволюція навчила нас цінувати приналежність до спільноти, тому мозок шукає ознаки осуду, щоб уберегти від відторгнення.",
+        what_p2: "Пастка в тому, що мозок сприймає звичайну кімнату чи тиху паузу як виступ на великій сцені. Коли вся енергія йде на спостереження за собою, спілкування починає виснажувати.",
+        what_callout: "<strong>Варто знати:</strong> почуватися незручно або надмірно стежити за собою не означає, що з вами щось не так. Більшість людей навколо надто зайняті думками про самих себе, щоб оцінювати вас.",
+        signs_title: "Поширені пастки мислення",
+        signs_intro: "Сором'язливість тримається на передбачуваних звичках думати. Коли ви їх помічаєте, вони втрачають силу.",
+        signs_spot_h: "Ефект прожектора",
+        signs_spot_1: "Враження, що всі помічають дрібні помилки",
+        signs_spot_2: "Надмірні переживання через одяг, зачіску чи поставу",
+        signs_spot_3: "Забуття того, що люди зосереджені на собі",
+        signs_spot_4: "Відчуття, ніби ви на виду навіть у натовпі",
+        signs_mind_h: "Читання думок",
+        signs_mind_1: "Думка, що мовчазний вираз обличчя означає несхвалення",
+        signs_mind_2: "Сприйняття короткої відповіді на власний рахунок",
+        signs_mind_3: "Вигадування найгірших оцінок про себе",
+        signs_mind_4: "Реакція на припущення замість реальних фактів",
+        signs_rep_h: "Прокручування подій після зустрічі",
+        signs_rep_1: "Повторне програвання розмов пізно ввечері",
+        signs_rep_2: "Сором за цілком нешкідливі репліки",
+        signs_rep_3: "Вигадування, що «треба було» відповісти інакше",
+        signs_rep_4: "Витрата сил на моменти, які вже минули",
+        causes_title: "Чому це відчуття загострюється",
+        causes_intro: "Сором'язливість зазвичай спалахує в ситуаціях, де багато <em>невизначеності або порівняння</em>.",
+        causes_1: "<strong>Нове середовище:</strong> коли ви заходите в нову компанію, аудиторію чи на роботу, де ще не знаєте неписаних правил.",
+        causes_2: "<strong>Суворий внутрішній критик:</strong> внутрішній голос, який намагається вберегти від сорому, першим вказуючи на недоліки.",
+        causes_3: "<strong>Порівняння в соцмережах:</strong> зіставлення свого живого, звичайного життя з відібраними ідеальними кадрами інших.",
+        causes_4: "<strong>Минула критика чи глузування:</strong> старі спогади, які навчили тримати оборону поруч із людьми.",
+        causes_5: "<strong>Перфекціонізм:</strong> переконання, що ви мусите бути дотепними, зібраними чи вражаючими, щоб вас прийняли.",
+        causes_6: "<strong>Фізична втома:</strong> недосип і перевантаження роблять внутрішній фільтр значно чутливішим.",
+        types_title: "Здорове самоусвідомлення та сором'язливість",
+        types_intro: "Помічати себе — не проблема; усе вирішує тон вашої уваги.",
+        types_aware_h: "Здорове самоусвідомлення",
+        types_aware_p: "Спокійне, допитливе й доброзичливе. Ви знаєте свої цінності, помічаєте, коли потрібен перепочинок, і залишаєтеся в контакті з людьми поруч.",
+        types_cons_h: "Гостра сором'язливість",
+        types_cons_p: "Тривожна, критична й замкнена всередині. Ви стежите за собою як суворий суддя, сумніваєтеся в кожному слові та забуваєте просто проживати момент.",
+        tools_title: "Що допомагає: практичні інструменти",
+        tools_intro: "Не потрібно ставати найгучнішою людиною в кімнаті. Оберіть один невеликий крок наступного разу, коли відчуєте, що ви на виду.",
+        tool1_h: "1. Переведіть прожектор назовні (1 хвилина)",
+        tool1_li1: "Помітьте, що ваша увага застрягла всередині голови.",
+        tool1_li2: "Знайдіть три конкретні кольори або текстури в просторі навколо.",
+        tool1_li3: "Зосередьтеся на тому, що говорить співрозмовник, а не на тому, що відповісте ви.",
+        tool1_li4: "Поставте одне просте щире запитання, щоб утримати увагу назовні.",
+        tool1_p: "Цікавість до зовнішнього світу природно зменшує надмірний самоконтроль.",
+        tool2_h: "2. Опустіть плечі та розтисніть щелепу",
+        tool2_p: "Відчуття оцінювання запускає легку реакцію завмирання. Опустіть плечі вниз від вух, розтисніть щелепу й відчуйте, як обидві стопи впевнено стоять на підлозі.",
+        tool3_h: "3. Придумайте три нейтральні причини",
+        tool3_p: "Коли хтось здається відстороненим або мовчазним, назвіть три пояснення, не пов'язані з вами: людина може бути втомленою, заклопотаною справами або просто замислитися.",
+        tool4_h: "4. Обмежте прокручування двома хвилинами",
+        tool4_p: "Якщо ввечері мозок знову програє незручний момент, дайте йому дві хвилини, запитайте «Чи матиме це значення наступного місяця?» і свідомо перемкніться на книгу, музику чи розтяжку.",
+        tool5_h: "5. Практикуйте просте самоспівчуття",
+        tool5_p: "Замініть сувору самокритику спокійним нагадуванням: «Усі іноді почуваються незручно. Я тут, щоб спілкуватися, а не виступати, і я маю право бути собою».",
+        habits_title: "Щоденні звички, що додають легкості",
+        habits_1: "<strong>Маленькі щоденні контакти:</strong> короткі невимушені розмови — подякувати баристі чи привітатися з сусідом — природно зміцнюють впевненість.",
+        habits_2: "<strong>Очистіть стрічку новин:</strong> відпишіться від сторінок, які провокують постійне порівняння та відчуття меншовартості.",
+        habits_3: "<strong>Одягайтеся для комфорту:</strong> одяг, у якому вам фізично зручно, звільняє багато внутрішньої енергії.",
+        habits_4: "<strong>Ставтеся легше до незручностей:</strong> м'яко усміхніться дрібній обмовці замість того, щоб сприймати її як катастрофу.",
+        habits_5: "<strong>Час на відновлення наодинці:</strong> дозволяйте собі тихі паузи після зустрічей без осуду за потребу відпочити.",
+        habits_6: "<strong>Орієнтуйтеся на цінності, а не на образ:</strong> запитуйте «Чи був я щирим і добрим?» замість «Чи виглядав я вражаюче?»",
+        help_title: "Коли варто звернутися по допомогу",
+        help_intro: "Варто поговорити з лікарем, психотерапевтом або психологом, якщо:",
+        help_1: "страх осуду змушує уникати навчання, роботи чи звичайних справ,",
+        help_2: "соціальні ситуації викликають сильну паніку, тремтіння або нудоту,",
+        help_3: "сувора самокритика призводить до ізоляції або глибокої пригніченості,",
+        help_4: "ви використовуєте алкоголь чи інші речовини, щоб витримувати спілкування.",
+        help_alert: "Якщо у вас з'являються думки про заподіяння собі шкоди або ви почуваєтеся в небезпеці, негайно зателефонуйте за номером екстреної допомоги, на лінію підтримки або зверніться до людини, якій довіряєте.",
+        help_note: "Ця сторінка містить загальну інформацію і не замінює професійну медичну консультацію.",
+        btn_prev: "← Назад: Емоції",
+        btn_all: "Усі теми →",
+        footer_copy: "© 2026 Calm Fold. Будьте дбайливими до себе."
+      }
+    };
+
+    function applyLanguage(lang) {
+      var dict = translations[lang] || translations.en;
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n-html");
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+      document.title = dict.page_title;
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.lang = lang;
+
+      var langBtn = document.getElementById("langToggle");
+      if (langBtn) {
+        langBtn.setAttribute("aria-label", lang === "en" ? "Перемкнути на українську" : "Switch to English");
+      }
+    }
+
+    applyLanguage(document.documentElement.getAttribute("data-lang") || "en");
+
+    document.getElementById("langToggle").addEventListener("click", function () {
+      var current = document.documentElement.getAttribute("data-lang") || "en";
+      var next = current === "en" ? "uk" : "en";
+      applyLanguage(next);
+      try { localStorage.setItem("lang", next); } catch (e) {}
     });
   </script>
 </body>
