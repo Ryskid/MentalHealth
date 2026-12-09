@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Emotions – Calm Fold</title>
-  <meta name="description" content="Feelings are signals, not problems. Learn to name what you feel and respond gently.">
+  <meta name="description" content="Simple, kind guides on stress, emotions and self-consciousness.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="styles.css">
   <script>
     (function () {
       var theme = null;
@@ -17,6 +17,11 @@
         theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
       document.documentElement.setAttribute("data-theme", theme);
+
+      var lang = "en";
+      try { lang = localStorage.getItem("lang") || "en"; } catch (e) {}
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.lang = lang;
     })();
   </script>
 </head>
@@ -24,121 +29,209 @@
 
   <header class="header">
     <a class="brand" href="index.html" aria-label="Calm Fold home">
-      <img class="logo" src="logo.png" alt="">
+      <img class="logo" src="baran.png" alt="">
       <span>Calm Fold</span>
     </a>
 
     <nav class="nav" aria-label="Main">
-      <a href="index.html#stress">Stress</a>
-      <a href="emotions.html" aria-current="page" class="active">Emotions</a>
-      <a href="self-consciousness.html">Self-consciousness</a>
+      <a href="stress.html" data-i18n="nav_stress">Stress</a>
+      <a href="emotions.html" class="active" aria-current="page" data-i18n="nav_emotions">Emotions</a>
+      <a href="self-consciousness.html" data-i18n="nav_self">Self-consciousness</a>
     </nav>
 
     <div class="header-actions">
       <div class="auth">
-        <a class="btn-ghost" href="login.html">Log in</a>
-        <a class="btn-solid" href="signup.html">Sign up</a>
+        <a class="btn-ghost" href="login.html" data-i18n="btn_login">Log in</a>
+        <a class="btn-solid" href="signup.html" data-i18n="btn_signup">Sign up</a>
       </div>
 
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
         <span class="icon-moon">🌙</span>
         <span class="icon-sun">☀️</span>
       </button>
+
+      <button class="theme-toggle" id="langToggle" type="button" aria-label="Switch language">
+        <span class="icon-engl">engl</span>
+        <span class="icon-ukr">укр</span>
+      </button>
     </div>
   </header>
 
-  <main id="top">
-    <section class="page-hero">
-      <a class="back-link" href="index.html">← Back to home</a>
-      <span class="badge">Topic Guide</span>
-      <h1>Emotions</h1>
-      <p class="lead">Feelings are signals, not problems to solve. Learn to name what you are experiencing, sit with it safely, and respond instead of reacting.</p>
-    </section>
+  <main>
+    <!-- Замени emotions-banner.gif на имя твоего файла гифки -->
+    <div class="article-banner" aria-hidden="true">
+      <img src="hoho.gif" alt="">
+    </div>
 
-    <section class="guide-section">
-      <h2>1. Build an emotional vocabulary</h2>
-      <p class="section-intro">Saying "I feel bad" leaves the brain guessing. Naming a specific feeling reduces its intensity and helps you understand what you actually need.</p>
+    <article class="article">
 
-      <div class="cards">
-        <article class="card">
-          <h3>Instead of "Angry"</h3>
-          <p>Anger is often a bodyguard for softer feelings underneath. Check if you actually feel:</p>
-          <ul>
-            <li>Disrespected or unheard</li>
-            <li>Overwhelmed by demands</li>
-            <li>Hurt or disappointed</li>
-          </ul>
-        </article>
+      <header class="article-head">
+        <p class="eyebrow" data-i18n="eyebrow">Topic 2 of 3</p>
+        <h1 data-i18n="title">Emotions</h1>
+        <p class="lead" data-i18n="lead">Feelings are signals, not problems to solve. Every emotion carries useful information about what matters to you, what feels unsafe, or what you need. This guide explains what emotions do, how to read them, and how to handle heavy moments gently.</p>
+      </header>
 
-        <article class="card">
-          <h3>Instead of "Sad"</h3>
-          <p>Sadness slows us down so we can process loss or change. Look closer to see if it is:</p>
-          <ul>
-            <li>Lonely or disconnected</li>
-            <li>Grieving an unmet hope</li>
-            <li>Emotionally exhausted</li>
-          </ul>
-        </article>
+      <nav class="toc" aria-label="On this page">
+        <h2 data-i18n="toc_title">On this page</h2>
+        <ol>
+          <li><a href="#what" data-i18n="toc_1">What emotions really are</a></li>
+          <li><a href="#signs" data-i18n="toc_2">Looking beneath surface feelings</a></li>
+          <li><a href="#causes" data-i18n="toc_3">Why feelings can feel overwhelming</a></li>
+          <li><a href="#types" data-i18n="toc_4">Reacting vs. responding</a></li>
+          <li><a href="#tools" data-i18n="toc_5">What helps: practical tools</a></li>
+          <li><a href="#habits" data-i18n="toc_6">Daily habits for emotional balance</a></li>
+          <li><a href="#help" data-i18n="toc_7">When to ask for help</a></li>
+        </ol>
+      </nav>
 
-        <article class="card">
-          <h3>Instead of "Anxious"</h3>
-          <p>Anxiety points toward uncertainty. Try narrowing it down to:</p>
-          <ul>
-            <li>Unprepared for a task</li>
-            <li>Afraid of making a mistake</li>
-            <li>Overstimulated by noise or news</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="guide-section">
-      <h2>2. What to do with heavy feelings</h2>
-      <div class="steps-grid">
-        <div class="step-box">
-          <span class="step-num">01</span>
-          <h3>Notice where it lives</h3>
-          <p>Scan your body without judgment. Is it a tight throat, a heavy chest, or a restless stomach? Physical sensations rise and fall like waves.</p>
+      <section id="what">
+        <h2 data-i18n="what_title">What emotions really are</h2>
+        <p data-i18n="what_p1">Emotions are fast messengers produced by your brain and nervous system. Before you have time to analyze a situation, a feeling nudges you toward action: anger pushes you to protect a boundary, sadness slows you down to process loss, and fear alerts you to uncertainty.</p>
+        <p data-i18n="what_p2">Problems usually begin when we treat emotions as “good” or “bad,” or try to push uncomfortable ones away. Ignored feelings rarely disappear—they tend to build up beneath the surface and show up later as tension, fatigue, or sudden outbursts.</p>
+        <div class="callout" data-i18n-html="what_callout">
+          <strong>Good to know:</strong> feeling sad, angry, or anxious does not mean something is wrong with you. Emotions are temporary waves, not permanent states.
         </div>
-        <div class="step-box">
-          <span class="step-num">02</span>
-          <h3>Drop the "shoulds"</h3>
-          <p>Telling yourself "I shouldn't feel this way" adds guilt on top of pain. Remind yourself: <em>"It makes sense that I feel this right now."</em></p>
-        </div>
-        <div class="step-box">
-          <span class="step-num">03</span>
-          <h3>Choose a gentle release</h3>
-          <p>Emotions need movement. Take a brisk walk for anger, wrap up in a blanket for sadness, or splash cold water on your face when overwhelmed.</p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="pause">
-      <h2>Journaling prompts for hard days</h2>
-      <p>Pick just one sentence and finish it on paper—no editing, no neat handwriting required.</p>
-      
-      <div class="prompts-list">
-        <blockquote class="prompt-card">"Right now, the heaviest thing on my mind is…"</blockquote>
-        <blockquote class="prompt-card">"If a close friend felt this exact way, I would tell them…"</blockquote>
-        <blockquote class="prompt-card">"One small thing I can take off my plate today is…"</blockquote>
-      </div>
-    </section>
+      <section id="signs">
+        <h2 data-i18n="signs_title">Looking beneath surface feelings</h2>
+        <p data-i18n="signs_intro">Saying “I feel bad” leaves the brain guessing. Naming a more specific emotion lowers its intensity and shows what you actually need.</p>
+        <div class="grid-3">
+          <div class="mini">
+            <h3 data-i18n="signs_angry_h">Instead of “Angry”</h3>
+            <ul>
+              <li data-i18n="signs_angry_1">Disrespected or unheard</li>
+              <li data-i18n="signs_angry_2">Overwhelmed by demands</li>
+              <li data-i18n="signs_angry_3">Hurt or let down</li>
+              <li data-i18n="signs_angry_4">Helpless in a situation</li>
+            </ul>
+          </div>
+          <div class="mini">
+            <h3 data-i18n="signs_sad_h">Instead of “Sad”</h3>
+            <ul>
+              <li data-i18n="signs_sad_1">Lonely or disconnected</li>
+              <li data-i18n="signs_sad_2">Grieving an unmet hope</li>
+              <li data-i18n="signs_sad_3">Emotionally drained</li>
+              <li data-i18n="signs_sad_4">Nostalgic or missing safety</li>
+            </ul>
+          </div>
+          <div class="mini">
+            <h3 data-i18n="signs_anx_h">Instead of “Anxious”</h3>
+            <ul>
+              <li data-i18n="signs_anx_1">Unprepared for a task</li>
+              <li data-i18n="signs_anx_2">Afraid of making a mistake</li>
+              <li data-i18n="signs_anx_3">Overstimulated by noise or news</li>
+              <li data-i18n="signs_anx_4">Uncertain about the future</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
-    <section class="help">
-      <h2>Continue exploring</h2>
-      <p>Ready for the next topic? Read how to quiet your inner critic and feel more at ease around others.</p>
-      <div style="margin-top: 24px;">
-        <a class="button" href="self-consciousness.html">Next: Self-consciousness →</a>
+      <section id="causes">
+        <h2 data-i18n="causes_title">Why feelings can feel overwhelming</h2>
+        <p data-i18n-html="causes_intro">Sometimes an emotional reaction feels much bigger than the moment itself. Often that happens because of <em>hidden amplifiers</em> in the background.</p>
+        <ul class="plain">
+          <li data-i18n-html="causes_1"><strong>Unmet physical needs:</strong> hunger, dehydration, and poor sleep lower emotional resilience fast.</li>
+          <li data-i18n-html="causes_2"><strong>Bottled-up stress:</strong> small frustrations held in all week can spill over from one minor trigger.</li>
+          <li data-i18n-html="causes_3"><strong>Judgment and “shoulds”:</strong> telling yourself “I shouldn’t feel this way” adds guilt on top of pain.</li>
+          <li data-i18n-html="causes_4"><strong>Past memories:</strong> a current tone of voice or situation can remind your brain of an older hurt.</li>
+          <li data-i18n-html="causes_5"><strong>Constant stimulation:</strong> nonstop notifications, screens, and noise leave no quiet space to process feelings.</li>
+          <li data-i18n-html="causes_6"><strong>Isolation:</strong> carrying heavy thoughts alone makes them feel permanent and unmanageable.</li>
+        </ul>
+      </section>
+
+      <section id="types">
+        <h2 data-i18n="types_title">Reacting vs. responding</h2>
+        <p data-i18n="types_intro">You cannot always choose the first feeling that arrives, but you can practice what happens next.</p>
+        <div class="compare">
+          <div class="mini">
+            <h3 data-i18n="types_react_h">Automatic reaction</h3>
+            <p data-i18n="types_react_p">Happens instantly on autopilot—snapping back, shutting down, doom-scrolling, or numbing out before you even know what triggered you.</p>
+          </div>
+          <div class="mini">
+            <h3 data-i18n="types_resp_h">Conscious response</h3>
+            <p data-i18n="types_resp_p">Creates a brief pause between feeling and action. You notice the emotion, name it, let the initial wave settle, and choose a step that protects your well-being.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools">
+        <h2 data-i18n="tools_title">What helps: practical tools</h2>
+        <p data-i18n="tools_intro">You do not need to analyze every feeling for hours. Pick one tool when a wave hits.</p>
+
+        <div class="tool">
+          <h3 data-i18n="tool1_h">1. Name it to tame it (30 seconds)</h3>
+          <ol>
+            <li data-i18n="tool1_li1">Pause and notice that a strong feeling is present.</li>
+            <li data-i18n="tool1_li2">Put simple words on it: “I am noticing frustration and tiredness right now.”</li>
+            <li data-i18n="tool1_li3">Notice the difference between “I am anxious” and “I am feeling anxiety.”</li>
+            <li data-i18n="tool1_li4">Give the feeling permission to be there for a few minutes without fixing it.</li>
+          </ol>
+          <p data-i18n="tool1_p">Putting feelings into words shifts activity from the alarm center of the brain to the thinking center.</p>
+        </div>
+
+        <div class="tool">
+          <h3 data-i18n="tool2_h">2. Scan where it lives in your body</h3>
+          <p data-i18n-html="tool2_p">Close your eyes for three breaths and locate the sensation without judging it—a tight throat, heavy chest, or clenched jaw. Imagine breathing space around that spot and watch how it slowly shifts.</p>
+        </div>
+
+        <div class="tool">
+          <h3 data-i18n="tool3_h">3. Finish one honest sentence</h3>
+          <p data-i18n="tool3_p">Grab paper and complete one prompt without editing: “Right now, the heaviest thing on my mind is…” or “If a close friend felt this exact way, I would tell them…”</p>
+        </div>
+
+        <div class="tool">
+          <h3 data-i18n="tool4_h">4. Match the release to the feeling</h3>
+          <p data-i18n="tool4_p">Emotions carry physical energy. Take a brisk walk or shake out your arms for anger, wrap up in a warm blanket for sadness, or splash cool water on your face when overwhelmed.</p>
+        </div>
+
+        <div class="tool">
+          <h3 data-i18n="tool5_h">5. Drop the “shoulds”</h3>
+          <p data-i18n="tool5_p">Replace self-criticism with plain validation: “It makes sense that I feel this way after a day like today.” Self-kindness shortens emotional storms faster than force.</p>
+        </div>
+      </section>
+
+      <section id="habits">
+        <h2 data-i18n="habits_title">Daily habits for emotional balance</h2>
+        <ul class="plain">
+          <li data-i18n-html="habits_1"><strong>Check in once a day:</strong> ask yourself “What am I feeling right now?” before bed or after work.</li>
+          <li data-i18n-html="habits_2"><strong>Protect basic rhythms:</strong> steady meals, water, and sleep keep emotional swings gentler.</li>
+          <li data-i18n-html="habits_3"><strong>Safe connection:</strong> share how you are really doing with someone who listens without rushing to fix.</li>
+          <li data-i18n-html="habits_4"><strong>Quiet transitions:</strong> take five screen-free minutes between work or study and the rest of your evening.</li>
+          <li data-i18n-html="habits_5"><strong>Creative outlets:</strong> music, drawing, movement, or journaling help process feelings words cannot reach.</li>
+          <li data-i18n-html="habits_6"><strong>Gentle self-talk:</strong> speak to yourself the way you would speak to someone you care about.</li>
+        </ul>
+      </section>
+
+      <section id="help">
+        <h2 data-i18n="help_title">When to ask for help</h2>
+        <p data-i18n="help_intro">Consider talking to a doctor, therapist or counselor if:</p>
+        <ul class="plain">
+          <li data-i18n="help_1">heavy sadness, emptiness, or irritability lasts for weeks,</li>
+          <li data-i18n="help_2">your emotions feel uncontrollable or completely numb,</li>
+          <li data-i18n="help_3">mood swings interfere with work, study, sleep, or relationships,</li>
+          <li data-i18n="help_4">you rely on alcohol, food, or screens to escape what you feel.</li>
+        </ul>
+        <div class="callout alert" data-i18n="help_alert">
+          If you ever think about harming yourself, or feel unsafe, contact your local emergency number or a crisis line right away, or reach out to someone you trust.
+        </div>
+        <p class="small" data-i18n="help_note">This page offers general information and is not a substitute for professional medical advice.</p>
+      </section>
+
+      <div class="next">
+        <a class="btn-ghost" href="stress.html" data-i18n="btn_prev">← Previous: Stress</a>
+        <a class="btn-solid" href="self-consciousness.html" data-i18n="btn_next">Next: Self-consciousness →</a>
       </div>
-    </section>
+
+    </article>
   </main>
 
   <footer class="footer">
     <div class="brand">
-      <img class="logo" src="logo.png" alt="">
+      <img class="logo" src="baran.png" alt="">
       <span>Calm Fold</span>
     </div>
-    <p>© 2026 Calm Fold. Be gentle with yourself.</p>
+    <p data-i18n="footer_copy">© 2026 Calm Fold. Be gentle with yourself.</p>
   </footer>
 
   <script>
@@ -147,6 +240,218 @@
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+
+    var translations = {
+      en: {
+        page_title: "Emotions – Calm Fold",
+        nav_stress: "Stress",
+        nav_emotions: "Emotions",
+        nav_self: "Self-consciousness",
+        btn_login: "Log in",
+        btn_signup: "Sign up",
+        eyebrow: "Topic 2 of 3",
+        title: "Emotions",
+        lead: "Feelings are signals, not problems to solve. Every emotion carries useful information about what matters to you, what feels unsafe, or what you need. This guide explains what emotions do, how to read them, and how to handle heavy moments gently.",
+        toc_title: "On this page",
+        toc_1: "What emotions really are",
+        toc_2: "Looking beneath surface feelings",
+        toc_3: "Why feelings can feel overwhelming",
+        toc_4: "Reacting vs. responding",
+        toc_5: "What helps: practical tools",
+        toc_6: "Daily habits for emotional balance",
+        toc_7: "When to ask for help",
+        what_title: "What emotions really are",
+        what_p1: "Emotions are fast messengers produced by your brain and nervous system. Before you have time to analyze a situation, a feeling nudges you toward action: anger pushes you to protect a boundary, sadness slows you down to process loss, and fear alerts you to uncertainty.",
+        what_p2: "Problems usually begin when we treat emotions as “good” or “bad,” or try to push uncomfortable ones away. Ignored feelings rarely disappear—they tend to build up beneath the surface and show up later as tension, fatigue, or sudden outbursts.",
+        what_callout: "<strong>Good to know:</strong> feeling sad, angry, or anxious does not mean something is wrong with you. Emotions are temporary waves, not permanent states.",
+        signs_title: "Looking beneath surface feelings",
+        signs_intro: "Saying “I feel bad” leaves the brain guessing. Naming a more specific emotion lowers its intensity and shows what you actually need.",
+        signs_angry_h: "Instead of “Angry”",
+        signs_angry_1: "Disrespected or unheard",
+        signs_angry_2: "Overwhelmed by demands",
+        signs_angry_3: "Hurt or let down",
+        signs_angry_4: "Helpless in a situation",
+        signs_sad_h: "Instead of “Sad”",
+        signs_sad_1: "Lonely or disconnected",
+        signs_sad_2: "Grieving an unmet hope",
+        signs_sad_3: "Emotionally drained",
+        signs_sad_4: "Nostalgic or missing safety",
+        signs_anx_h: "Instead of “Anxious”",
+        signs_anx_1: "Unprepared for a task",
+        signs_anx_2: "Afraid of making a mistake",
+        signs_anx_3: "Overstimulated by noise or news",
+        signs_anx_4: "Uncertain about the future",
+        causes_title: "Why feelings can feel overwhelming",
+        causes_intro: "Sometimes an emotional reaction feels much bigger than the moment itself. Often that happens because of <em>hidden amplifiers</em> in the background.",
+        causes_1: "<strong>Unmet physical needs:</strong> hunger, dehydration, and poor sleep lower emotional resilience fast.",
+        causes_2: "<strong>Bottled-up stress:</strong> small frustrations held in all week can spill over from one minor trigger.",
+        causes_3: "<strong>Judgment and “shoulds”:</strong> telling yourself “I shouldn’t feel this way” adds guilt on top of pain.",
+        causes_4: "<strong>Past memories:</strong> a current tone of voice or situation can remind your brain of an older hurt.",
+        causes_5: "<strong>Constant stimulation:</strong> nonstop notifications, screens, and noise leave no quiet space to process feelings.",
+        causes_6: "<strong>Isolation:</strong> carrying heavy thoughts alone makes them feel permanent and unmanageable.",
+        types_title: "Reacting vs. responding",
+        types_intro: "You cannot always choose the first feeling that arrives, but you can practice what happens next.",
+        types_react_h: "Automatic reaction",
+        types_react_p: "Happens instantly on autopilot—snapping back, shutting down, doom-scrolling, or numbing out before you even know what triggered you.",
+        types_resp_h: "Conscious response",
+        types_resp_p: "Creates a brief pause between feeling and action. You notice the emotion, name it, let the initial wave settle, and choose a step that protects your well-being.",
+        tools_title: "What helps: practical tools",
+        tools_intro: "You do not need to analyze every feeling for hours. Pick one tool when a wave hits.",
+        tool1_h: "1. Name it to tame it (30 seconds)",
+        tool1_li1: "Pause and notice that a strong feeling is present.",
+        tool1_li2: "Put simple words on it: “I am noticing frustration and tiredness right now.”",
+        tool1_li3: "Notice the difference between “I am anxious” and “I am feeling anxiety.”",
+        tool1_li4: "Give the feeling permission to be there for a few minutes without fixing it.",
+        tool1_p: "Putting feelings into words shifts activity from the alarm center of the brain to the thinking center.",
+        tool2_h: "2. Scan where it lives in your body",
+        tool2_p: "Close your eyes for three breaths and locate the sensation without judging it—a tight throat, heavy chest, or clenched jaw. Imagine breathing space around that spot and watch how it slowly shifts.",
+        tool3_h: "3. Finish one honest sentence",
+        tool3_p: "Grab paper and complete one prompt without editing: “Right now, the heaviest thing on my mind is…” or “If a close friend felt this exact way, I would tell them…”",
+        tool4_h: "4. Match the release to the feeling",
+        tool4_p: "Emotions carry physical energy. Take a brisk walk or shake out your arms for anger, wrap up in a warm blanket for sadness, or splash cool water on your face when overwhelmed.",
+        tool5_h: "5. Drop the “shoulds”",
+        tool5_p: "Replace self-criticism with plain validation: “It makes sense that I feel this way after a day like today.” Self-kindness shortens emotional storms faster than force.",
+        habits_title: "Daily habits for emotional balance",
+        habits_1: "<strong>Check in once a day:</strong> ask yourself “What am I feeling right now?” before bed or after work.",
+        habits_2: "<strong>Protect basic rhythms:</strong> steady meals, water, and sleep keep emotional swings gentler.",
+        habits_3: "<strong>Safe connection:</strong> share how you are really doing with someone who listens without rushing to fix.",
+        habits_4: "<strong>Quiet transitions:</strong> take five screen-free minutes between work or study and the rest of your evening.",
+        habits_5: "<strong>Creative outlets:</strong> music, drawing, movement, or journaling help process feelings words cannot reach.",
+        habits_6: "<strong>Gentle self-talk:</strong> speak to yourself the way you would speak to someone you care about.",
+        help_title: "When to ask for help",
+        help_intro: "Consider talking to a doctor, therapist or counselor if:",
+        help_1: "heavy sadness, emptiness, or irritability lasts for weeks,",
+        help_2: "your emotions feel uncontrollable or completely numb,",
+        help_3: "mood swings interfere with work, study, sleep, or relationships,",
+        help_4: "you rely on alcohol, food, or screens to escape what you feel.",
+        help_alert: "If you ever think about harming yourself, or feel unsafe, contact your local emergency number or a crisis line right away, or reach out to someone you trust.",
+        help_note: "This page offers general information and is not a substitute for professional medical advice.",
+        btn_prev: "← Previous: Stress",
+        btn_next: "Next: Self-consciousness →",
+        footer_copy: "© 2026 Calm Fold. Be gentle with yourself."
+      },
+      uk: {
+        page_title: "Емоції – Calm Fold",
+        nav_stress: "Стрес",
+        nav_emotions: "Емоції",
+        nav_self: "Сором'язливість",
+        btn_login: "Увійти",
+        btn_signup: "Реєстрація",
+        eyebrow: "Тема 2 із 3",
+        title: "Емоції",
+        lead: "Почуття — це сигнали, а не проблеми, які потрібно вирішити. Кожна емоція несе корисну підказку про те, що для вас важливе, що здається небезпечним або чого ви потребуєте. У цьому гіді пояснюємо, як працюють емоції, як їх читати та як дбайливо проживати важкі моменти.",
+        toc_title: "На цій сторінці",
+        toc_1: "Що таке емоції насправді",
+        toc_2: "Що ховається під поверхневими почуттями",
+        toc_3: "Чому емоції іноді накривають з головою",
+        toc_4: "Автоматична реакція та свідома відповідь",
+        toc_5: "Що допомагає: практичні інструменти",
+        toc_6: "Щоденні звички для емоційної рівноваги",
+        toc_7: "Коли варто звернутися по допомогу",
+        what_title: "Що таке емоції насправді",
+        what_p1: "Емоції — це швидкі сигнали, які створюють мозок і нервова система. Ще до того, як ви встигаєте все обдумати, почуття підштовхує до дії: злість допомагає захистити кордони, сум сповільнює, щоб прожити втрату, а страх попереджає про невизначеність.",
+        what_p2: "Труднощі зазвичай починаються тоді, коли ми ділимо емоції на «хороші» й «погані» або намагаємося придушити неприємні. Проігноровані почуття рідко зникають — вони накопичуються всередині й згодом проявляються як напруга, втома чи раптові зриви.",
+        what_callout: "<strong>Варто знати:</strong> відчувати сум, злість або тривогу не означає, що з вами щось не так. Емоції — це тимчасові хвилі, а не постійний стан.",
+        signs_title: "Що ховається під поверхневими почуттями",
+        signs_intro: "Фраза «мені погано» змушує мозок лише здогадуватися. Точна назва емоції знижує її інтенсивність і підказує, чого ви насправді потребуєте.",
+        signs_angry_h: "Замість «Злість»",
+        signs_angry_1: "Неповага або відчуття, що вас не чують",
+        signs_angry_2: "Перевтома від надмірних вимог",
+        signs_angry_3: "Образа або розчарування",
+        signs_angry_4: "Безсилля в конкретній ситуації",
+        signs_sad_h: "Замість «Сум»",
+        signs_sad_1: "Самотність або втрата зв'язку",
+        signs_sad_2: "Біль через нездійснені надії",
+        signs_sad_3: "Емоційне виснаження",
+        signs_sad_4: "Ностальгія або брак відчуття безпеки",
+        signs_anx_h: "Замість «Тривога»",
+        signs_anx_1: "Неготовність до певного завдання",
+        signs_anx_2: "Страх припуститися помилки",
+        signs_anx_3: "Перевантаження від шуму чи новин",
+        signs_anx_4: "Невизначеність щодо майбутнього",
+        causes_title: "Чому емоції іноді накривають з головою",
+        causes_intro: "Іноді емоційна реакція здається значно сильнішою за саму подію. Часто це трапляється через <em>приховані підсилювачі</em> на фоні.",
+        causes_1: "<strong>Незадоволені базові потреби:</strong> голод, спрага та недосип швидко знижують емоційну стійкість.",
+        causes_2: "<strong>Накопичений стрес:</strong> дрібні роздратування, стримувані весь тиждень, можуть виплеснутися через найменший привід.",
+        causes_3: "<strong>Самоосуд і «я не повинен»:</strong> думка «я не маю так почуватися» додає почуття провини поверх болю.",
+        causes_4: "<strong>Минулий досвід:</strong> теперішній тон голосу чи ситуація можуть нагадати мозку про давню образу.",
+        causes_5: "<strong>Постійна стимуляція:</strong> безперервні сповіщення, екрани та шум не залишають тиші, щоб прожити почуття.",
+        causes_6: "<strong>Ізоляція:</strong> коли ви носите важкі думки наодинці, вони здаються нескінченними й непідйомними.",
+        types_title: "Автоматична реакція та свідома відповідь",
+        types_intro: "Ви не завжди можете обрати першу емоцію, яка приходить, але можете тренувати те, що відбувається далі.",
+        types_react_h: "Автоматична реакція",
+        types_react_p: "Спрацьовує миттєво на автопілоті — різка відповідь, закритість, думскролінг або спроба «заглушити» почуття ще до того, як ви зрозуміли, що саме вас зачепило.",
+        types_resp_h: "Свідома відповідь",
+        types_resp_p: "Створює коротку паузу між почуттям і дією. Ви помічаєте емоцію, називаєте її, даєте першій хвилі вщухнути й обираєте крок, який підтримує ваш стан.",
+        tools_title: "Що допомагає: практичні інструменти",
+        tools_intro: "Не потрібно годинами аналізувати кожне почуття. Оберіть один інструмент, коли накриває хвиля.",
+        tool1_h: "1. Назвіть, щоб приборкати (30 секунд)",
+        tool1_li1: "Зупиніться й помітьте, що зараз присутнє сильне почуття.",
+        tool1_li2: "Підберіть прості слова: «Зараз я помічаю роздратування та втому».",
+        tool1_li3: "Відчуйте різницю між «я тривожний» і «я зараз відчуваю тривогу».",
+        tool1_li4: "Дозвольте почуттю побути кілька хвилин без спроб негайно його виправити.",
+        tool1_p: "Коли ми називаємо емоцію словами, активність мозку перемикається з центру тривоги на центр мислення.",
+        tool2_h: "2. Знайдіть, де емоція живе в тілі",
+        tool2_p: "Заплющте очі на три вдихи та знайдіть відчуття без осуду — клубок у горлі, важкість у грудях чи стиснуту щелепу. Уявіть, що ви вдихаєте простір навколо цього місця, і поспостерігайте, як воно поступово змінюється.",
+        tool3_h: "3. Закінчіть одне чесне речення",
+        tool3_p: "Візьміть аркуш і допишіть одну фразу без редагування: «Зараз найбільше мене обтяжує…» або «Якби близький друг почувався так само, я б сказав йому…»",
+        tool4_h: "4. Підберіть рух під емоцію",
+        tool4_p: "Емоції несуть фізичну енергію. Пройдіться швидким кроком або струсіть руками при злості, загорніться в теплий плед при смутку чи вмийтеся прохолодною водою, коли перевантажені.",
+        tool5_h: "5. Відпустіть «я не повинен»",
+        tool5_p: "Замініть самокритику простою підтримкою: «Цілком природно, що я так почуваюся після такого дня». Доброта до себе втихомирює емоційні шторми швидше за примус.",
+        habits_title: "Щоденні звички для емоційної рівноваги",
+        habits_1: "<strong>Звіряйтеся із собою раз на день:</strong> запитуйте себе «Що я зараз відчуваю?» перед сном або після роботи.",
+        habits_2: "<strong>Бережіть базові ритми:</strong> регулярна їжа, вода та сон роблять емоційні перепади м'якшими.",
+        habits_3: "<strong>Безпечне спілкування:</strong> діліться тим, як ви насправді, з людиною, яка вислухає без поспіху давати поради.",
+        habits_4: "<strong>Тихі переходи:</strong> робіть п'ять хвилин без екранів між роботою чи навчанням та вечірнім відпочинком.",
+        habits_5: "<strong>Творчий вихід:</strong> музика, малювання, рух або щоденник допомагають прожити те, для чого бракує слів.",
+        habits_6: "<strong>Дбайливий внутрішній голос:</strong> говоріть із собою так, як говорили б із близькою людиною.",
+        help_title: "Коли варто звернутися по допомогу",
+        help_intro: "Варто поговорити з лікарем, психотерапевтом або психологом, якщо:",
+        help_1: "важкий сум, порожнеча або дратівливість тривають тижнями,",
+        help_2: "емоції здаються некерованими або ви відчуваєте повне заціпеніння,",
+        help_3: "перепади настрою заважають роботі, навчанню, сну чи стосункам,",
+        help_4: "ви використовуєте алкоголь, їжу чи екрани, щоб утекти від своїх почуттів.",
+        help_alert: "Якщо у вас з'являються думки про заподіяння собі шкоди або ви почуваєтеся в небезпеці, негайно зателефонуйте за номером екстреної допомоги, на лінію підтримки або зверніться до людини, якій довіряєте.",
+        help_note: "Ця сторінка містить загальну інформацію і не замінює професійну медичну консультацію.",
+        btn_prev: "← Назад: Стрес",
+        btn_next: "Далі: Сором'язливість →",
+        footer_copy: "© 2026 Calm Fold. Будьте дбайливими до себе."
+      }
+    };
+
+    function applyLanguage(lang) {
+      var dict = translations[lang] || translations.en;
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n-html");
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+      document.title = dict.page_title;
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.lang = lang;
+
+      var langBtn = document.getElementById("langToggle");
+      if (langBtn) {
+        langBtn.setAttribute("aria-label", lang === "en" ? "Перемкнути на українську" : "Switch to English");
+      }
+    }
+
+    applyLanguage(document.documentElement.getAttribute("data-lang") || "en");
+
+    document.getElementById("langToggle").addEventListener("click", function () {
+      var current = document.documentElement.getAttribute("data-lang") || "en";
+      var next = current === "en" ? "uk" : "en";
+      applyLanguage(next);
+      try { localStorage.setItem("lang", next); } catch (e) {}
     });
   </script>
 </body>
