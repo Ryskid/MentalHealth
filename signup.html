@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>
-    /* Set the theme before the page paints, to avoid a flash */
+    /* Set the theme and language before the page paints, to avoid a flash */
     (function () {
       var theme = null;
       try { theme = localStorage.getItem("theme"); } catch (e) {}
@@ -18,64 +18,74 @@
         theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
       document.documentElement.setAttribute("data-theme", theme);
+
+      var lang = "en";
+      try { lang = localStorage.getItem("lang") || "en"; } catch (e) {}
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.lang = lang;
     })();
   </script>
 </head>
-<body>
+<body class="starfield-bg">
 
   <header class="header">
     <a class="brand" href="index.html" aria-label="Calm Fold home">
-      <img class="logo" src="logo.png" alt="">
+      <img class="logo" src="baran.png" alt="">
       <span>Calm Fold</span>
     </a>
 
     <nav class="nav" aria-label="Main">
-      <a href="index.html#stress">Stress</a>
-      <a href="index.html#emotions">Emotions</a>
-      <a href="index.html#self-consciousness">Self-consciousness</a>
+      <a href="stress.html" data-i18n="nav_stress">Stress</a>
+      <a href="emotions.html" data-i18n="nav_emotions">Emotions</a>
+      <a href="self-consciousness.html" data-i18n="nav_self">Self-consciousness</a>
     </nav>
 
     <div class="header-actions">
       <div class="auth">
-        <a class="btn-ghost" href="login.html">Log in</a>
-        <a class="btn-solid" href="signup.html">Sign up</a>
+        <a class="btn-ghost" href="login.html" data-i18n="btn_login">Log in</a>
+        <a class="btn-solid" href="signup.html" data-i18n="btn_signup">Sign up</a>
       </div>
 
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
         <span class="icon-moon">🌙</span>
         <span class="icon-sun">☀️</span>
       </button>
+
+      <button class="theme-toggle" id="langToggle" type="button" aria-label="Switch language">
+        <span class="icon-engl">engl</span>
+        <span class="icon-ukr">укр</span>
+      </button>
     </div>
   </header>
 
   <main class="auth-page">
     <div class="auth-card">
-      <h1>Create your account</h1>
-      <p class="hint">It takes less than a minute.</p>
+      <h1 data-i18n="title">Create your account</h1>
+      <p class="hint" data-i18n="hint">It takes less than a minute.</p>
 
       <form action="#" method="post">
-        <label for="name">Name</label>
+        <label for="name" data-i18n="label_name">Name</label>
         <input id="name" type="text" name="name" autocomplete="name" required>
 
-        <label for="email">Email</label>
+        <label for="email" data-i18n="label_email">Email</label>
         <input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
 
-        <label for="password">Password</label>
+        <label for="password" data-i18n="label_password">Password</label>
         <input id="password" type="password" name="password" minlength="8" autocomplete="new-password" required>
 
-        <button class="btn-solid wide" type="submit">Sign up</button>
+        <button class="btn-solid wide" type="submit" data-i18n="btn_submit">Sign up</button>
       </form>
 
-      <p class="switch">Already have an account? <a href="login.html">Log in</a></p>
+      <p class="switch" data-i18n-html="switch_text">Already have an account? <a href="login.html">Log in</a></p>
     </div>
   </main>
 
   <footer class="footer">
     <div class="brand">
-      <img class="logo" src="logo.png" alt="">
+      <img class="logo" src="baran.png" alt="">
       <span>Calm Fold</span>
     </div>
-    <p>&copy; 2026 Calm Fold. Be gentle with yourself.</p>
+    <p data-i18n="footer_copy">© 2026 Calm Fold. Be gentle with yourself.</p>
   </footer>
 
   <script>
@@ -84,6 +94,74 @@
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+
+    var translations = {
+      en: {
+        page_title: "Sign up – Calm Fold",
+        nav_stress: "Stress",
+        nav_emotions: "Emotions",
+        nav_self: "Self-consciousness",
+        btn_login: "Log in",
+        btn_signup: "Sign up",
+        title: "Create your account",
+        hint: "It takes less than a minute.",
+        label_name: "Name",
+        label_email: "Email",
+        label_password: "Password",
+        btn_submit: "Sign up",
+        switch_text: "Already have an account? <a href=\"login.html\">Log in</a>",
+        footer_copy: "© 2026 Calm Fold. Be gentle with yourself."
+      },
+      uk: {
+        page_title: "Реєстрація – Calm Fold",
+        nav_stress: "Стрес",
+        nav_emotions: "Емоції",
+        nav_self: "Сором'язливість",
+        btn_login: "Увійти",
+        btn_signup: "Реєстрація",
+        title: "Створіть акаунт",
+        hint: "Це займе менше хвилини.",
+        label_name: "Ім'я",
+        label_email: "Електронна пошта",
+        label_password: "Пароль",
+        btn_submit: "Зареєструватися",
+        switch_text: "Вже маєте акаунт? <a href=\"login.html\">Увійти</a>",
+        footer_copy: "© 2026 Calm Fold. Будьте дбайливими до себе."
+      }
+    };
+
+    function applyLanguage(lang) {
+      var dict = translations[lang] || translations.en;
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n-html");
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+      document.title = dict.page_title;
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.lang = lang;
+
+      var langBtn = document.getElementById("langToggle");
+      if (langBtn) {
+        langBtn.setAttribute("aria-label", lang === "en" ? "Перемкнути на українську" : "Switch to English");
+      }
+    }
+
+    applyLanguage(document.documentElement.getAttribute("data-lang") || "en");
+
+    document.getElementById("langToggle").addEventListener("click", function () {
+      var current = document.documentElement.getAttribute("data-lang") || "en";
+      var next = current === "en" ? "uk" : "en";
+      applyLanguage(next);
+      try { localStorage.setItem("lang", next); } catch (e) {}
     });
   </script>
 </body>
