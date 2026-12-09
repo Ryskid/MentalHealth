@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stress – Calm Fold</title>
+  <meta name="description" content="Simple, kind guides on stress, emotions and self-consciousness.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (!theme) {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+
+      var lang = "en";
+      try { lang = localStorage.getItem("lang") || "en"; } catch (e) {}
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.lang = lang;
+    })();
+  </script>
+</head>
+<body>
+
+  <header class="header">
+    <a class="brand" href="index.html" aria-label="Calm Fold home">
+      <img class="logo" src="baran.png" alt="">
+      <span>Calm Fold</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="stress.html" class="active" data-i18n="nav_stress">Stress</a>
+      <a href="emotions.html" data-i18n="nav_emotions">Emotions</a>
+      <a href="self-consciousness.html" data-i18n="nav_self">Self-consciousness</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="auth">
+        <a class="btn-ghost" href="login.html" data-i18n="btn_login">Log in</a>
+        <a class="btn-solid" href="signup.html" data-i18n="btn_signup">Sign up</a>
+      </div>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
+        <span class="icon-moon">🌙</span>
+        <span class="icon-sun">☀️</span>
+      </button>
+
+      <button class="theme-toggle" id="langToggle" type="button" aria-label="Switch language">
+        <span class="icon-engl">engl</span>
+        <span class="icon-ukr">укр</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="article-banner" aria-hidden="true">
+      <img src="babam.gif" alt="">
+    </div>
+
+    <article class="article">
+
+      <header class="article-head">
+        <p class="eyebrow" data-i18n="eyebrow">Topic 1 of 3</p>
+        <h1 data-i18n="title">Stress</h1>
+        <p class="lead" data-i18n="lead">Stress is the body’s response to pressure. A little of it helps us focus and act, but too much, for too long, wears us down. This guide explains what stress is, how to notice it, and what you can do about it.</p>
+      </header>
+
+      <nav class="toc" aria-label="On this page">
+        <h2 data-i18n="toc_title">On this page</h2>
+        <ol>
+          <li><a href="#what" data-i18n="toc_1">What stress really is</a></li>
+          <li><a href="#signs" data-i18n="toc_2">Signs you may be stressed</a></li>
+          <li><a href="#causes" data-i18n="toc_3">Common causes</a></li>
+          <li><a href="#types" data-i18n="toc_4">Short-term vs. long-term stress</a></li>
+          <li><a href="#tools" data-i18n="toc_5">What helps: practical tools</a></li>
+          <li><a href="#habits" data-i18n="toc_6">Daily habits that build resilience</a></li>
+          <li><a href="#help" data-i18n="toc_7">When to ask for help</a></li>
+        </ol>
+      </nav>
+
+      <section id="what">
+        <h2 data-i18n="what_title">What stress really is</h2>
+        <p data-i18n="what_p1">When your brain senses a challenge, such as a deadline, an argument or a sudden noise, it signals the body to get ready. Hormones like adrenaline and cortisol are released, your heart beats faster, your muscles tighten and your attention sharpens. This is often called the “fight, flight or freeze” response, and it evolved to keep us safe.</p>
+        <p data-i18n="what_p2">The problem is that your body reacts in a similar way to an overflowing inbox as it would to a real danger. When the pressure never switches off, the alarm keeps ringing, and that is when stress starts to affect health, mood and relationships.</p>
+        <div class="callout" data-i18n-html="what_callout">
+          <strong>Good to know:</strong> stress is not a weakness or a personal failure. It is a normal reaction, and everyone experiences it differently.
+        </div>
+      </section>
+
+      <section id="signs">
+        <h2 data-i18n="signs_title">Signs you may be stressed</h2>
+        <p data-i18n="signs_intro">Stress shows up in more than one way. You might notice only one or two of these at first.</p>
+        <div class="grid-3">
+          <div class="mini">
+            <h3 data-i18n="signs_body_h">In the body</h3>
+            <ul>
+              <li data-i18n="signs_body_1">Headaches or tight shoulders</li>
+              <li data-i18n="signs_body_2">Stomach trouble</li>
+              <li data-i18n="signs_body_3">Racing heart</li>
+              <li data-i18n="signs_body_4">Trouble sleeping, constant tiredness</li>
+            </ul>
+          </div>
+          <div class="mini">
+            <h3 data-i18n="signs_mind_h">In the mind</h3>
+            <ul>
+              <li data-i18n="signs_mind_1">Constant worry</li>
+              <li data-i18n="signs_mind_2">Difficulty concentrating</li>
+              <li data-i18n="signs_mind_3">Feeling overwhelmed</li>
+              <li data-i18n="signs_mind_4">Forgetfulness</li>
+            </ul>
+          </div>
+          <div class="mini">
+            <h3 data-i18n="signs_beh_h">In behavior</h3>
+            <ul>
+              <li data-i18n="signs_beh_1">Irritability or snapping at people</li>
+              <li data-i18n="signs_beh_2">Avoiding tasks or people</li>
+              <li data-i18n="signs_beh_3">Changes in appetite</li>
+              <li data-i18n="signs_beh_4">Relying more on caffeine, alcohol or screens</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="causes">
+        <h2 data-i18n="causes_title">Common causes</h2>
+        <p data-i18n-html="causes_intro">Stress comes from <em>stressors</em>, which are the things that put pressure on us. They can be big events or small daily frictions that pile up.</p>
+        <ul class="plain">
+          <li data-i18n-html="causes_1"><strong>Work and study:</strong> heavy workload, deadlines, exams, unclear expectations.</li>
+          <li data-i18n-html="causes_2"><strong>Relationships:</strong> conflict, loneliness, caring for others.</li>
+          <li data-i18n-html="causes_3"><strong>Money and security:</strong> bills, job uncertainty, housing.</li>
+          <li data-i18n-html="causes_4"><strong>Life changes:</strong> moving, a new job, loss, illness, even happy events like a wedding.</li>
+          <li data-i18n-html="causes_5"><strong>The news and the world:</strong> constant bad news and uncertainty can keep us on edge.</li>
+          <li data-i18n-html="causes_6"><strong>Our own thoughts:</strong> perfectionism and harsh self-talk can create stress where none was needed.</li>
+        </ul>
+      </section>
+
+      <section id="types">
+        <h2 data-i18n="types_title">Short-term vs. long-term stress</h2>
+        <p data-i18n="types_intro">Not all stress is the same, and it helps to know which kind you are dealing with.</p>
+        <div class="compare">
+          <div class="mini">
+            <h3 data-i18n="types_short_h">Short-term (acute)</h3>
+            <p data-i18n="types_short_p">Appears in a specific moment, like a presentation or a traffic jam, and fades once it is over. It can even be helpful, giving you energy and focus.</p>
+          </div>
+          <div class="mini">
+            <h3 data-i18n="types_long_h">Long-term (chronic)</h3>
+            <p data-i18n="types_long_p">Builds up over weeks or months without a real break. It can lead to exhaustion, poor sleep, low mood, frequent illness and burnout, so it deserves attention early.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools">
+        <h2 data-i18n="tools_title">What helps: practical tools</h2>
+        <p data-i18n="tools_intro">You do not need to fix everything at once. Pick one tool and try it for a week.</p>
+
+        <div class="tool">
+          <h3 data-i18n="tool1_h">1. Box breathing (2 minutes)</h3>
+          <ol>
+            <li data-i18n="tool1_li1">Breathe in through your nose for 4 seconds.</li>
+            <li data-i18n="tool1_li2">Hold for 4 seconds.</li>
+            <li data-i18n="tool1_li3">Breathe out slowly for 4 seconds.</li>
+            <li data-i18n="tool1_li4">Hold for 4 seconds, then repeat 4 to 6 times.</li>
+          </ol>
+          <p data-i18n="tool1_p">Slow breathing tells your nervous system that the danger has passed.</p>
+        </div>
+
+        <div class="tool">
+          <h3 data-i18n="tool2_h">2. The 5-4-3-2-1 grounding exercise</h3>
+          <p data-i18n-html="tool2_p">When thoughts race, bring attention back to the present. Name <strong>5</strong> things you can see, <strong>4</strong> you can touch, <strong>3</strong> you can hear, <strong>2</strong> you can smell and <strong>1</strong> you can taste.</p>
+        </div>
+
+        <div class="tool">
+          <h3 data-i18n="tool3_h">3. Write it down, then sort it</h3>
+          <p data-i18n="tool3_p">Make two lists: things you can influence and things you cannot. Put your energy into the first list, and practice letting the second one go. Then choose just one small next step.</p>
+        </div>
+
+        <div class="tool">
+          <h3 data-i18n="tool4_h">4. Move your body</h3>
+          <p data-i18n="tool4_p">A 10-minute walk, some stretching or dancing in your kitchen all burn off stress hormones and improve mood. It does not have to be a workout.</p>
+        </div>
+
+        <div class="tool">
+          <h3 data-i18n="tool5_h">5. Set a boundary</h3>
+          <p data-i18n="tool5_p">Saying “not today” or “I need until Friday” is a skill, not rudeness. Protecting your time is one of the most effective long-term stress reducers.</p>
+        </div>
+      </section>
+
+      <section id="habits">
+        <h2 data-i18n="habits_title">Daily habits that build resilience</h2>
+        <ul class="plain">
+          <li data-i18n-html="habits_1"><strong>Sleep:</strong> keep regular hours and avoid screens in the last hour before bed.</li>
+          <li data-i18n-html="habits_2"><strong>Food and water:</strong> regular meals steady your energy and mood.</li>
+          <li data-i18n-html="habits_3"><strong>Connection:</strong> talking to a friend or family member lowers the load, even when nothing gets “solved.”</li>
+          <li data-i18n-html="habits_4"><strong>Breaks:</strong> short pauses during the day matter more than one big holiday.</li>
+          <li data-i18n-html="habits_5"><strong>Things you enjoy:</strong> music, nature, hobbies, play. Rest is not a reward, it is a need.</li>
+          <li data-i18n-html="habits_6"><strong>Limiting doom-scrolling:</strong> check the news at set times rather than all day.</li>
+        </ul>
+      </section>
+
+      <section id="help">
+        <h2 data-i18n="help_title">When to ask for help</h2>
+        <p data-i18n="help_intro">Consider talking to a doctor, therapist or counselor if:</p>
+        <ul class="plain">
+          <li data-i18n="help_1">stress has lasted for weeks and is not improving,</li>
+          <li data-i18n="help_2">it affects your sleep, appetite, work or relationships,</li>
+          <li data-i18n="help_3">you feel constantly anxious, hopeless or numb,</li>
+          <li data-i18n="help_4">you are using alcohol or other substances to cope.</li>
+        </ul>
+        <div class="callout alert" data-i18n="help_alert">
+          If you ever think about harming yourself, or feel unsafe, contact your local emergency number or a crisis line right away, or reach out to someone you trust.
+        </div>
+        <p class="small" data-i18n="help_note">This page offers general information and is not a substitute for professional medical advice.</p>
+      </section>
+
+      <div class="next">
+        <a class="btn-ghost" href="index.html#topics" data-i18n="btn_all">← All topics</a>
+        <a class="btn-solid" href="emotions.html" data-i18n="btn_next">Next: Emotions →</a>
+      </div>
+
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="brand">
+      <img class="logo" src="baran.png" alt="">
+      <span>Calm Fold</span>
+    </div>
+    <p data-i18n="footer_copy">© 2026 Calm Fold. Be gentle with yourself.</p>
+  </footer>
+
+  <script>
+    document.getElementById("themeToggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+
+    var translations = {
+      en: {
+        page_title: "Stress – Calm Fold",
+        nav_stress: "Stress",
+        nav_emotions: "Emotions",
+        nav_self: "Self-consciousness",
+        btn_login: "Log in",
+        btn_signup: "Sign up",
+        eyebrow: "Topic 1 of 3",
+        title: "Stress",
+        lead: "Stress is the body’s response to pressure. A little of it helps us focus and act, but too much, for too long, wears us down. This guide explains what stress is, how to notice it, and what you can do about it.",
+        toc_title: "On this page",
+        toc_1: "What stress really is",
+        toc_2: "Signs you may be stressed",
+        toc_3: "Common causes",
+        toc_4: "Short-term vs. long-term stress",
+        toc_5: "What helps: practical tools",
+        toc_6: "Daily habits that build resilience",
+        toc_7: "When to ask for help",
+        what_title: "What stress really is",
+        what_p1: "When your brain senses a challenge, such as a deadline, an argument or a sudden noise, it signals the body to get ready. Hormones like adrenaline and cortisol are released, your heart beats faster, your muscles tighten and your attention sharpens. This is often called the “fight, flight or freeze” response, and it evolved to keep us safe.",
+        what_p2: "The problem is that your body reacts in a similar way to an overflowing inbox as it would to a real danger. When the pressure never switches off, the alarm keeps ringing, and that is when stress starts to affect health, mood and relationships.",
+        what_callout: "<strong>Good to know:</strong> stress is not a weakness or a personal failure. It is a normal reaction, and everyone experiences it differently.",
+        signs_title: "Signs you may be stressed",
+        signs_intro: "Stress shows up in more than one way. You might notice only one or two of these at first.",
+        signs_body_h: "In the body",
+        signs_body_1: "Headaches or tight shoulders",
+        signs_body_2: "Stomach trouble",
+        signs_body_3: "Racing heart",
+        signs_body_4: "Trouble sleeping, constant tiredness",
+        signs_mind_h: "In the mind",
+        signs_mind_1: "Constant worry",
+        signs_mind_2: "Difficulty concentrating",
+        signs_mind_3: "Feeling overwhelmed",
+        signs_mind_4: "Forgetfulness",
+        signs_beh_h: "In behavior",
+        signs_beh_1: "Irritability or snapping at people",
+        signs_beh_2: "Avoiding tasks or people",
+        signs_beh_3: "Changes in appetite",
+        signs_beh_4: "Relying more on caffeine, alcohol or screens",
+        causes_title: "Common causes",
+        causes_intro: "Stress comes from <em>stressors</em>, which are the things that put pressure on us. They can be big events or small daily frictions that pile up.",
+        causes_1: "<strong>Work and study:</strong> heavy workload, deadlines, exams, unclear expectations.",
+        causes_2: "<strong>Relationships:</strong> conflict, loneliness, caring for others.",
+        causes_3: "<strong>Money and security:</strong> bills, job uncertainty, housing.",
+        causes_4: "<strong>Life changes:</strong> moving, a new job, loss, illness, even happy events like a wedding.",
+        causes_5: "<strong>The news and the world:</strong> constant bad news and uncertainty can keep us on edge.",
+        causes_6: "<strong>Our own thoughts:</strong> perfectionism and harsh self-talk can create stress where none was needed.",
+        types_title: "Short-term vs. long-term stress",
+        types_intro: "Not all stress is the same, and it helps to know which kind you are dealing with.",
+        types_short_h: "Short-term (acute)",
+        types_short_p: "Appears in a specific moment, like a presentation or a traffic jam, and fades once it is over. It can even be helpful, giving you energy and focus.",
+        types_long_h: "Long-term (chronic)",
+        types_long_p: "Builds up over weeks or months without a real break. It can lead to exhaustion, poor sleep, low mood, frequent illness and burnout, so it deserves attention early.",
+        tools_title: "What helps: practical tools",
+        tools_intro: "You do not need to fix everything at once. Pick one tool and try it for a week.",
+        tool1_h: "1. Box breathing (2 minutes)",
+        tool1_li1: "Breathe in through your nose for 4 seconds.",
+        tool1_li2: "Hold for 4 seconds.",
+        tool1_li3: "Breathe out slowly for 4 seconds.",
+        tool1_li4: "Hold for 4 seconds, then repeat 4 to 6 times.",
+        tool1_p: "Slow breathing tells your nervous system that the danger has passed.",
+        tool2_h: "2. The 5-4-3-2-1 grounding exercise",
+        tool2_p: "When thoughts race, bring attention back to the present. Name <strong>5</strong> things you can see, <strong>4</strong> you can touch, <strong>3</strong> you can hear, <strong>2</strong> you can smell and <strong>1</strong> you can taste.",
+        tool3_h: "3. Write it down, then sort it",
+        tool3_p: "Make two lists: things you can influence and things you cannot. Put your energy into the first list, and practice letting the second one go. Then choose just one small next step.",
+        tool4_h: "4. Move your body",
+        tool4_p: "A 10-minute walk, some stretching or dancing in your kitchen all burn off stress hormones and improve mood. It does not have to be a workout.",
+        tool5_h: "5. Set a boundary",
+        tool5_p: "Saying “not today” or “I need until Friday” is a skill, not rudeness. Protecting your time is one of the most effective long-term stress reducers.",
+        habits_title: "Daily habits that build resilience",
+        habits_1: "<strong>Sleep:</strong> keep regular hours and avoid screens in the last hour before bed.",
+        habits_2: "<strong>Food and water:</strong> regular meals steady your energy and mood.",
+        habits_3: "<strong>Connection:</strong> talking to a friend or family member lowers the load, even when nothing gets “solved.”",
+        habits_4: "<strong>Breaks:</strong> short pauses during the day matter more than one big holiday.",
+        habits_5: "<strong>Things you enjoy:</strong> music, nature, hobbies, play. Rest is not a reward, it is a need.",
+        habits_6: "<strong>Limiting doom-scrolling:</strong> check the news at set times rather than all day.",
+        help_title: "When to ask for help",
+        help_intro: "Consider talking to a doctor, therapist or counselor if:",
+        help_1: "stress has lasted for weeks and is not improving,",
+        help_2: "it affects your sleep, appetite, work or relationships,",
+        help_3: "you feel constantly anxious, hopeless or numb,",
+        help_4: "you are using alcohol or other substances to cope.",
+        help_alert: "If you ever think about harming yourself, or feel unsafe, contact your local emergency number or a crisis line right away, or reach out to someone you trust.",
+        help_note: "This page offers general information and is not a substitute for professional medical advice.",
+        btn_all: "← All topics",
+        btn_next: "Next: Emotions →",
+        footer_copy: "© 2026 Calm Fold. Be gentle with yourself."
+      },
+      uk: {
+        page_title: "Стрес – Calm Fold",
+        nav_stress: "Стрес",
+        nav_emotions: "Емоції",
+        nav_self: "Сором'язливість",
+        btn_login: "Увійти",
+        btn_signup: "Реєстрація",
+        eyebrow: "Тема 1 із 3",
+        title: "Стрес",
+        lead: "Стрес — це реакція організму на тиск і навантаження. Трохи стресу допомагає зосередитися та діяти, але коли його забагато й занадто довго, він виснажує. У цьому гіді пояснюємо, що таке стрес, як його вчасно помітити та що з цим робити.",
+        toc_title: "На цій сторінці",
+        toc_1: "Що таке стрес насправді",
+        toc_2: "Ознаки того, що ви у стресі",
+        toc_3: "Поширені причини",
+        toc_4: "Короткочасний та хронічний стрес",
+        toc_5: "Що допомагає: практичні інструменти",
+        toc_6: "Щоденні звички, що зміцнюють стійкість",
+        toc_7: "Коли варто звернутися по допомогу",
+        what_title: "Що таке стрес насправді",
+        what_p1: "Коли мозок помічає виклик — наприклад, дедлайн, сварку чи різкий звук — він подає тілу сигнал підготуватися. Виділяються гормони адреналін і кортизол, серце б'ється швидше, м'язи напружуються, а увага загострюється. Це називають реакцією «бий, біжи або замри» — вона сформувалася, щоб рятувати нас у небезпеці.",
+        what_p2: "Проблема в тому, що тіло реагує на переповнену поштову скриньку так само, як на реальну загрозу. Коли тиск не припиняється, внутрішня тривога продовжує лунати — і тоді стрес починає шкодити здоров'ю, настрою та стосункам.",
+        what_callout: "<strong>Варто знати:</strong> стрес — це не слабкість і не особиста поразка. Це природна реакція, і кожен проживає її по-своєму.",
+        signs_title: "Ознаки того, що ви у стресі",
+        signs_intro: "Стрес проявляється по-різному. Спочатку ви можете помітити лише одну або дві з цих ознак.",
+        signs_body_h: "У тілі",
+        signs_body_1: "Головний біль або напруга в плечах",
+        signs_body_2: "Дискомфорт у шлунку",
+        signs_body_3: "Прискорене серцебиття",
+        signs_body_4: "Проблеми зі сном, постійна втома",
+        signs_mind_h: "У думках",
+        signs_mind_1: "Постійне занепокоєння",
+        signs_mind_2: "Важко зосередитися",
+        signs_mind_3: "Відчуття перевантаженості",
+        signs_mind_4: "Забудькуватість",
+        signs_beh_h: "У поведінці",
+        signs_beh_1: "Дратівливість або різкість із близькими",
+        signs_beh_2: "Уникання справ чи спілкування",
+        signs_beh_3: "Зміни апетиту",
+        signs_beh_4: "Більша потреба в кофеїні, алкоголі чи екранах",
+        causes_title: "Поширені причини",
+        causes_intro: "Стрес викликають <em>стресори</em> — речі, що чинять на нас тиск. Це можуть бути як великі події, так і дрібні щоденні труднощі, які накопичуються.",
+        causes_1: "<strong>Робота та навчання:</strong> велике навантаження, дедлайни, іспити, нечіткі очікування.",
+        causes_2: "<strong>Стосунки:</strong> конфлікти, самотність, турбота про інших.",
+        causes_3: "<strong>Гроші та безпека:</strong> рахунки, нестабільність роботи, питання житла.",
+        causes_4: "<strong>Життєві зміни:</strong> переїзд, нова робота, втрата, хвороба — і навіть радісні події, як-от весілля.",
+        causes_5: "<strong>Новини та події у світі:</strong> постійний потік тривожних новин і невизначеність тримають у напрузі.",
+        causes_6: "<strong>Власні думки:</strong> перфекціонізм і сувора самокритика створюють стрес там, де його могло не бути.",
+        types_title: "Короткочасний та хронічний стрес",
+        types_intro: "Не весь стрес однаковий — корисно розуміти, з яким саме видом ви маєте справу.",
+        types_short_h: "Короткочасний (гострий)",
+        types_short_p: "Виникає в конкретний момент — наприклад, перед виступом чи в заторі — і минає, щойно ситуація завершується. Він навіть буває корисним, бо додає енергії та фокусу.",
+        types_long_h: "Довготривалий (хронічний)",
+        types_long_p: "Накопичується тижнями або місяцями без повноцінного перепочинку. Він може призвести до виснаження, поганого сну, пригніченого настрою, частих хвороб і вигорання, тому потребує уваги якомога раніше.",
+        tools_title: "Що допомагає: практичні інструменти",
+        tools_intro: "Не потрібно виправляти все й одразу. Оберіть один інструмент і спробуйте застосовувати його протягом тижня.",
+        tool1_h: "1. Квадратне дихання (2 хвилини)",
+        tool1_li1: "Повільно вдихніть через ніс на 4 секунди.",
+        tool1_li2: "Затримайте дихання на 4 секунди.",
+        tool1_li3: "Повільно видихніть на 4 секунди.",
+        tool1_li4: "Затримайте дихання на 4 секунди, потім повторіть 4–6 разів.",
+        tool1_p: "Повільне дихання дає нервовій системі сигнал, що небезпека минула.",
+        tool2_h: "2. Вправа заземлення «5-4-3-2-1»",
+        tool2_p: "Коли думки мчать наввипередки, поверніть увагу в теперішній момент. Назвіть <strong>5</strong> речей, які бачите, <strong>4</strong> — яких можете торкнутися, <strong>3</strong> звуки, які чуєте, <strong>2</strong> запахи та <strong>1</strong> смак.",
+        tool3_h: "3. Випишіть і розсортуйте",
+        tool3_p: "Складіть два списки: на що ви можете вплинути і на що — ні. Спрямуйте сили на перший список, а другий спробуйте відпустити. Потім оберіть лише один маленький наступний крок.",
+        tool4_h: "4. Порухайтеся",
+        tool4_p: "10-хвилинна прогулянка, легка розтяжка чи танці на кухні допомагають спалити гормони стресу та покращують настрій. Це не обов'язково має бути повноцінне тренування.",
+        tool5_h: "5. Встановіть кордон",
+        tool5_p: "Сказати «не сьогодні» або «мені потрібен час до п'ятниці» — це навичка, а не грубість. Захист власного часу — один із найефективніших способів зменшити стрес надовго.",
+        habits_title: "Щоденні звички, що зміцнюють стійкість",
+        habits_1: "<strong>Сон:</strong> дотримуйтеся стабільного графіка та відкладайте екрани за годину до сну.",
+        habits_2: "<strong>Їжа та вода:</strong> регулярне харчування підтримує стабільний рівень енергії та настрою.",
+        habits_3: "<strong>Спілкування:</strong> розмова з другом чи близькою людиною зменшує навантаження, навіть якщо проблема не «вирішується» одразу.",
+        habits_4: "<strong>Перерви:</strong> короткі паузи протягом дня важливіші за одну велику відпустку.",
+        habits_5: "<strong>Те, що приносить радість:</strong> музика, природа, хобі, гра. Відпочинок — це не нагорода, а базова потреба.",
+        habits_6: "<strong>Обмеження думскролінгу:</strong> перевіряйте новини у визначений час, а не цілий день.",
+        help_title: "Коли варто звернутися по допомогу",
+        help_intro: "Варто поговорити з лікарем, психотерапевтом або психологом, якщо:",
+        help_1: "стрес триває тижнями й не стає легше,",
+        help_2: "він заважає сну, апетиту, роботі чи стосункам,",
+        help_3: "ви постійно відчуваєте тривогу, безнадію або емоційне заціпеніння,",
+        help_4: "ви використовуєте алкоголь чи інші речовини, щоб впоратися.",
+        help_alert: "Якщо у вас з'являються думки про заподіяння собі шкоди або ви почуваєтеся в небезпеці, негайно зателефонуйте за номером екстреної допомоги, на лінію підтримки або зверніться до людини, якій довіряєте.",
+        help_note: "Ця сторінка містить загальну інформацію і не замінює професійну медичну консультацію.",
+        btn_all: "← Усі теми",
+        btn_next: "Далі: Емоції →",
+        footer_copy: "© 2026 Calm Fold. Будьте дбайливими до себе."
+      }
+    };
+
+    function applyLanguage(lang) {
+      var dict = translations[lang] || translations.en;
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n-html");
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+      document.title = dict.page_title;
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.lang = lang;
+
+      var langBtn = document.getElementById("langToggle");
+      if (langBtn) {
+        langBtn.setAttribute("aria-label", lang === "en" ? "Перемкнути на українську" : "Switch to English");
+      }
+    }
+
+    applyLanguage(document.documentElement.getAttribute("data-lang") || "en");
+
+    document.getElementById("langToggle").addEventListener("click", function () {
+      var current = document.documentElement.getAttribute("data-lang") || "en";
+      var next = current === "en" ? "uk" : "en";
+      applyLanguage(next);
+      try { localStorage.setItem("lang", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
